@@ -1,0 +1,1336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1DB7AE"
+    tools:context="ir.gict.payeshapp.activities.SingleRoutStatisticsActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/colorPrimary"
+        android:orientation="vertical">
+
+
+    <ScrollView
+        android:id="@+id/sw_statistics"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.92"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/background_white_bottom_radius"
+        android:fillViewport="true"
+        >
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/srs_constraintLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+
+            >
+
+                <Space
+                    android:id="@+id/spacer00"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintHeight_percent="0.03"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.02" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/totalPanel"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@android:color/transparent"
+                    app:layout_constraintHeight_percent="0.16"
+                    app:layout_constraintStart_toEndOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@+id/spacer00"
+                    app:layout_constraintWidth_percent="0.96">
+
+
+
+                    <TextView
+                        android:id="@+id/tv_totalSamples"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:fontFamily="@font/iransans"
+                        android:gravity="center"
+                        android:text=""
+                        android:textSize="16sp"
+                        app:layout_constraintHeight_percent="0.30"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.5" />
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/total_unknownTech"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_totalSamples"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.25" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#000"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="نامشخص"
+                            android:textSize="11sp"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_total_unknownTech_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#000"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/total_4gSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/total_unknownTech"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_totalSamples"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.25" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#800080"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="4G"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_total_4g_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#800080"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/total_3gSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/total_4gSignal"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_totalSamples"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.25" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#1a237e"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="3G"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_total_3g_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#1a237e"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/total_2gSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/total_3gSignal"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_totalSamples"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.25" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#1e88e5"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="2G"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_total_2g_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#1e88e5"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <Space
+                    android:id="@+id/spacer01"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintHeight_percent="0.03"
+                    app:layout_constraintStart_toStartOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@id/totalPanel"
+                    app:layout_constraintWidth_percent="0.02" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/totalStatePanel"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@android:color/transparent"
+                    app:layout_constraintHeight_percent="0.11"
+                    app:layout_constraintStart_toEndOf="@+id/spacer01"
+                    app:layout_constraintTop_toBottomOf="@+id/spacer01"
+                    app:layout_constraintWidth_percent="0.96">
+
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_invalid"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintHeight_percent="1"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#757575"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="نامعتبر"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_invalid_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#757575"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_noSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_invalid"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintHeight_percent="1"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#000"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="بدون سیگنال"
+                            android:textSize="11sp"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_noSignal_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#000"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_poorSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_noSignal"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintHeight_percent="1"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#B71C1C"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="ضعیف"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_poor_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#B71C1C"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_midSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_poorSignal"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintHeight_percent="1"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#FF8F00"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="متوسط"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_mid_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#FF8F00"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_goodSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_midSignal"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintHeight_percent="1"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#2E7D32"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="خوب"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_good_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#2E7D32"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/spacer02"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:textSize="16sp"
+                    android:text="------------------------------------------"
+                    app:layout_constraintHeight_percent="0.03"
+                    android:gravity="center"
+                    app:layout_constraintStart_toStartOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@id/totalStatePanel"
+                     />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/pl_2g"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@android:color/transparent"
+                    app:layout_constraintHeight_percent="0.13"
+                    app:layout_constraintStart_toEndOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@+id/spacer02"
+                    app:layout_constraintWidth_percent="0.96">
+
+
+
+                    <TextView
+                        android:id="@+id/tv_2gSamples"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:fontFamily="@font/iransans"
+                        android:gravity="center"
+                        android:text="سطح سیگنال 2G - RxLevel"
+                        android:textSize="14sp"
+                        android:textColor="#fff"
+                        android:background="#1e88e5"
+                        app:layout_constraintHeight_percent="0.30"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.5" />
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_2g_invalid"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tv_2gSamples"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#757575"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="نامعتبر"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_2g_invalid_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#757575"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_2g_noSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_2g_invalid"
+                        app:layout_constraintTop_toTopOf="@+id/status_2g_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#000"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="بدون سیگنال"
+                            android:textSize="11sp"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_2g_noSignal_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#000"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_2g_poorSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_2g_noSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_2g_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#B71C1C"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="ضعیف"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_2g_poor_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#B71C1C"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_2g_midSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_2g_poorSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_2g_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#FF8F00"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="متوسط"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_2g_mid_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#FF8F00"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_2g_goodSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_2g_midSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_2g_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#2E7D32"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="خوب"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_2g_good_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#2E7D32"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <Space
+                    android:id="@+id/spacer03"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintHeight_percent="0.03"
+                    app:layout_constraintStart_toStartOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@id/pl_2g"
+                    app:layout_constraintWidth_percent="0.02" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/pl_3g"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@android:color/transparent"
+                    app:layout_constraintHeight_percent="0.13"
+                    app:layout_constraintStart_toEndOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@+id/spacer03"
+                    app:layout_constraintWidth_percent="0.96">
+
+
+
+                    <TextView
+                        android:id="@+id/tv_3gSamples"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:fontFamily="@font/iransans"
+                        android:gravity="center"
+                        android:text="سطح سیگنال 3G - RSCP"
+                        android:textSize="14sp"
+                        android:textColor="#fff"
+                        android:background="#1a237e"
+                        app:layout_constraintHeight_percent="0.30"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.5" />
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_3g_invalid"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tv_3gSamples"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#757575"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="نامعتبر"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_3g_invalid_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#757575"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_3g_noSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_3g_invalid"
+                        app:layout_constraintTop_toTopOf="@+id/status_3g_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#000"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="بدون سیگنال"
+                            android:textSize="11sp"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_3g_noSignal_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#000"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_3g_poorSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_3g_noSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_3g_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#B71C1C"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="ضعیف"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_3g_poor_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#B71C1C"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_3g_midSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_3g_poorSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_3g_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#FF8F00"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="متوسط"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_3g_mid_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#FF8F00"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_3g_goodSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_3g_midSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_3g_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#2E7D32"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="خوب"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_3g_good_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#2E7D32"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <Space
+                    android:id="@+id/spacer04"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintHeight_percent="0.03"
+                    app:layout_constraintStart_toStartOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@id/pl_3g"
+                    app:layout_constraintWidth_percent="0.02" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/pl_4g"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@android:color/transparent"
+                    app:layout_constraintHeight_percent="0.13"
+                    app:layout_constraintStart_toEndOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@+id/spacer04"
+                    app:layout_constraintWidth_percent="0.96">
+
+
+
+                <TextView
+                    android:id="@+id/tv_4gSamples"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:fontFamily="@font/iransans"
+                    android:gravity="center"
+                    android:text="سطح سیگنال 4G - RSRP"
+                    android:textSize="14sp"
+                    android:textColor="#fff"
+                    android:background="#800080"
+                    app:layout_constraintHeight_percent="0.30"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.5" />
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/status_4g_invalid"
+                    android:background="@drawable/white_btn_background"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Cid:23424445"
+                    android:textSize="8sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_4gSamples"
+                    app:layout_constraintHeight_percent="0.7"
+                    app:layout_constraintWidth_percent="0.2" >
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:background="#757575"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text="نامعتبر"
+                        android:gravity="center"
+                        android:fontFamily="@font/iransans"
+                        android:textColor="#fff"/>
+                    <TextView
+                        android:id="@+id/tv_status_4g_invalid_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text=""
+                        android:gravity="center"
+                        android:fontFamily="@font/iransans"
+                        android:textSize="9sp"
+                        android:textColor="#757575"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/status_4g_noSignal"
+                    android:background="@drawable/white_btn_background"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Cid:23424445"
+                    android:textSize="8sp"
+                    app:layout_constraintStart_toEndOf="@+id/status_4g_invalid"
+                    app:layout_constraintTop_toTopOf="@+id/status_4g_invalid"
+                    app:layout_constraintHeight_percent="0.7"
+                    app:layout_constraintWidth_percent="0.2" >
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:background="#000"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text="بدون سیگنال"
+                        android:textSize="11sp"
+                        android:gravity="center"
+                        android:fontFamily="@font/iransans"
+                        android:textColor="#fff"/>
+                    <TextView
+                        android:id="@+id/tv_status_4g_noSignal_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text=""
+                        android:gravity="center"
+                        android:fontFamily="@font/iransans"
+                        android:textSize="9sp"
+                        android:textColor="#000"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/status_4g_poorSignal"
+                    android:background="@drawable/white_btn_background"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Cid:23424445"
+                    android:textSize="8sp"
+                    app:layout_constraintStart_toEndOf="@+id/status_4g_noSignal"
+                    app:layout_constraintTop_toTopOf="@+id/status_4g_invalid"
+                    app:layout_constraintHeight_percent="0.7"
+                    app:layout_constraintWidth_percent="0.2" >
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:background="#B71C1C"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text="ضعیف"
+                        android:fontFamily="@font/iransans"
+                        android:gravity="center"
+                        android:textColor="#fff"/>
+                    <TextView
+                        android:id="@+id/tv_status_4g_poor_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text=""
+                        android:gravity="center"
+                        android:fontFamily="@font/iransans"
+                        android:textSize="9sp"
+                        android:textColor="#B71C1C"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/status_4g_midSignal"
+                    android:background="@drawable/white_btn_background"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Cid:23424445"
+                    android:textSize="8sp"
+                    app:layout_constraintStart_toEndOf="@+id/status_4g_poorSignal"
+                    app:layout_constraintTop_toTopOf="@+id/status_4g_invalid"
+                    app:layout_constraintHeight_percent="0.7"
+                    app:layout_constraintWidth_percent="0.2" >
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:background="#FF8F00"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text="متوسط"
+                        android:fontFamily="@font/iransans"
+                        android:gravity="center"
+                        android:textColor="#fff"/>
+                    <TextView
+                        android:id="@+id/tv_status_4g_mid_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text=""
+                        android:gravity="center"
+                        android:fontFamily="@font/iransans"
+                        android:textSize="9sp"
+                        android:textColor="#FF8F00"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/status_4g_goodSignal"
+                    android:background="@drawable/white_btn_background"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Cid:23424445"
+                    android:textSize="8sp"
+                    app:layout_constraintStart_toEndOf="@+id/status_4g_midSignal"
+                    app:layout_constraintTop_toTopOf="@+id/status_4g_invalid"
+                    app:layout_constraintHeight_percent="0.7"
+                    app:layout_constraintWidth_percent="0.2" >
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:background="#2E7D32"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text="خوب"
+                        android:fontFamily="@font/iransans"
+                        android:gravity="center"
+                        android:textColor="#fff"/>
+                    <TextView
+                        android:id="@+id/tv_status_4g_good_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        android:text=""
+                        android:gravity="center"
+                        android:fontFamily="@font/iransans"
+                        android:textSize="9sp"
+                        android:textColor="#2E7D32"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <Space
+                    android:id="@+id/spacer05"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintHeight_percent="0.03"
+                    app:layout_constraintStart_toStartOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@id/pl_4g"
+                    app:layout_constraintWidth_percent="0.02" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/pl_rsrq"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@android:color/transparent"
+                    app:layout_constraintHeight_percent="0.13"
+                    app:layout_constraintStart_toEndOf="@+id/spacer00"
+                    app:layout_constraintTop_toBottomOf="@+id/spacer05"
+                    app:layout_constraintWidth_percent="0.96">
+
+
+
+                    <TextView
+                        android:id="@+id/tv_rsrqSamples"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:fontFamily="@font/iransans"
+                        android:gravity="center"
+                        android:text="کیفیت سیگنال 4G - RSRQ"
+                        android:textSize="14sp"
+                        android:textColor="#fff"
+                        android:background="#BA68C8"
+                        app:layout_constraintHeight_percent="0.30"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.5" />
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_rsrq_invalid"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tv_rsrqSamples"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#757575"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="نامعتبر"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_rsrq_invalid_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#757575"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_rsrq_noSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_rsrq_invalid"
+                        app:layout_constraintTop_toTopOf="@+id/status_rsrq_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#000"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="بدون سیگنال"
+                            android:textSize="11sp"
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_rsrq_noSignal_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#000"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_rsrq_poorSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_rsrq_noSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_rsrq_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#B71C1C"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="ضعیف"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_rsrq_poor_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#B71C1C"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_rsrq_midSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_rsrq_poorSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_rsrq_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#FF8F00"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="متوسط"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_rsrq_mid_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#FF8F00"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/status_rsrq_goodSignal"
+                        android:background="@drawable/white_btn_background"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="Cid:23424445"
+                        android:textSize="8sp"
+                        app:layout_constraintStart_toEndOf="@+id/status_rsrq_midSignal"
+                        app:layout_constraintTop_toTopOf="@+id/status_rsrq_invalid"
+                        app:layout_constraintHeight_percent="0.7"
+                        app:layout_constraintWidth_percent="0.2" >
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:background="#2E7D32"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text="خوب"
+                            android:fontFamily="@font/iransans"
+                            android:gravity="center"
+                            android:textColor="#fff"/>
+                        <TextView
+                            android:id="@+id/tv_status_rsrq_good_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintHeight_percent="0.5"
+                            android:text=""
+                            android:gravity="center"
+                            android:fontFamily="@font/iransans"
+                            android:textSize="9sp"
+                            android:textColor="#2E7D32"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!--    Bottom Bar-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+
+        <TextView
+            android:id="@+id/sr_showHomeBtn"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/font_awesome"
+            android:gravity="center"
+            android:text="\uf060"
+            android:textColor="#fff"
+            android:textSize="24sp"
+            android:visibility="visible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.15"
+            android:onClick="finishSrSActivity"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!--    send Button-->
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

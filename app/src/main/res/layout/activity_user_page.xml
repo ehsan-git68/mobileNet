@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.UserPageActivity"
+    android:background="@color/colorPrimary">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.1"
+        android:id="@+id/mainToolbar"
+        app:layout_constraintTop_toTopOf="parent"
+        >
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <TextView
+                android:id="@+id/tv_loginIcon"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/font_awesome"
+                android:text="\uf053"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent="0.1"
+                android:textSize="28sp"
+                android:textColor="#fff"
+                android:gravity="center"
+                android:visibility="visible"
+                android:onClick="CloseUserActivity"
+                />
+            <TextView
+                android:id="@+id/tv_topTitle"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                app:layout_constraintWidth_percent="0.8"
+                android:fontFamily="@font/iransans"
+                android:text="اطلاعات کاربری"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/tv_loginIcon"
+                android:textSize="18sp"
+                android:textColor="#fff"
+                android:gravity="center"
+                />
+            <TextView
+                android:id="@+id/tv_logoutIcon"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/font_awesome"
+                android:text="\uf011"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/tv_topTitle"
+                app:layout_constraintWidth_percent="0.1"
+                android:textSize="24sp"
+                android:textColor="#fff"
+                android:gravity="center"
+                android:visibility="invisible"
+                android:onClick="SignOutFromAccount"
+                />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_login"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.9"
+        android:background="@drawable/bg_top_round_light"
+        app:layout_constraintTop_toBottomOf="@+id/mainToolbar"
+        android:visibility="visible"
+        app:layout_constraintStart_toStartOf="parent">
+        <TextView
+            android:id="@+id/tv_loginTitle"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.12"
+            android:text="ورود به حساب کاربری"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:fontFamily="@font/iransans"/>
+        <TextView
+            android:id="@+id/tv_loginUserTitle"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_loginTitle"
+            app:layout_constraintHeight_percent="0.08"
+            android:text="نام کاربری"
+            android:textColor="@color/colorPrimary"
+            android:gravity="right|bottom"
+            android:paddingRight="15sp"
+            android:fontFamily="@font/iransans"/>
+        <EditText
+
+            android:id="@+id/et_loginUsername"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_loginUserTitle"
+            android:textColor="@color/colorPrimaryDark"
+            android:layout_marginLeft="25sp"
+            android:layout_marginRight="25sp"
+            android:hint="username"
+            android:fontFamily="@font/iransans"/>
+        <TextView
+            android:id="@+id/tv_loginPassTitle"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/et_loginUsername"
+            app:layout_constraintHeight_percent="0.08"
+            android:text="گذر واژه"
+            android:textColor="@color/colorPrimary"
+            android:gravity="right|bottom"
+            android:paddingRight="15sp"
+            android:fontFamily="@font/iransans"/>
+        <EditText
+            android:id="@+id/et_loginPassword"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_loginPassTitle"
+            android:textColor="@color/colorPrimaryDark"
+            android:layout_marginLeft="25sp"
+            android:layout_marginRight="25sp"
+            android:inputType="textPassword"
+            android:hint="password"
+            android:fontFamily="@font/iransans"/>
+
+        <TextView
+            android:id="@+id/tv_LoginSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/et_loginPassword"
+            app:layout_constraintHeight_percent="0.08"
+            android:gravity="center"
+            android:fontFamily="@font/iransans"
+            android:textSize="20sp"
+            android:background="@drawable/primary_round_background"
+            android:textColor="#fff"
+            android:layout_margin="25sp"
+            android:text="ورود"
+            android:onClick="LoginAttempt"/>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_logout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.9"
+        app:layout_constraintTop_toBottomOf="@+id/mainToolbar"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+        <TextView
+            android:id="@+id/tv_powerOffIcon"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.5"
+            android:text="\uf011"
+            android:fontFamily="@font/font_awesome"
+            android:textColor="#fff"
+            android:textSize="62sp"
+            android:gravity="center|bottom"
+            android:onClick="SignOutFromAccount"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_powerOffIcon"
+            app:layout_constraintHeight_percent="0.5"
+            android:text=" خروج از حساب کاربری"
+            android:fontFamily="@font/iransans"
+            android:textColor="#fff"
+            android:textSize="16sp"
+            android:gravity="center|top"
+            android:onClick="SignOutFromAccount"
+            android:paddingTop="10sp"/>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@+id/gv_downloadingUserData"
+        android:layout_width="110dp"
+        android:layout_height="155dp"
+        android:src="@drawable/uploading_anim"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="340dp"
+    android:layout_height="420dp"
+    android:layout_gravity="center"
+    app:layout_constraintWidth_percent="0.9"
+    app:layout_constraintHeight_percent="0.7"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#efefef"
+    >
+
+    <TextView
+            android:id="@+id/tv_closeComments"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.08"
+            app:layout_constraintWidth_percent="0.1"
+            android:textColor="#f00"
+            android:gravity="center"
+            android:textSize="18sp"
+            android:fontFamily="@font/font_awesome"
+            android:text="\uf057"
+            />
+    <TextView
+        android:id="@+id/tv_commentsTitle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toEndOf="@+id/tv_closeComments"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintWidth_percent="0.9"
+        android:textColor="@color/colorPrimaryDark"
+        android:gravity="center|right"
+        android:paddingRight="15sp"
+        android:textSize="12sp"
+        android:fontFamily="@font/iransans"
+        android:text="تغییرات نسخه جدید"
+        />
+    <WebView
+        android:id="@+id/wv_newVersionComments"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_closeComments"
+        app:layout_constraintBottom_toBottomOf="parent"
+        />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

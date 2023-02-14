@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="340dp"
+    android:layout_height="560dp"
+    android:layout_gravity="center"
+    app:layout_constraintWidth_percent="0.9"
+    app:layout_constraintHeight_percent="0.7"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/tv_sendToServerPopup"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@color/colorSecondary"
+        app:layout_constraintHeight_percent="0.1"
+        android:textColor="#fff"
+        android:gravity="center_vertical"
+        android:fontFamily="@font/iransans"
+        android:text="جستجوی روستا"
+        android:paddingRight="10sp"
+        android:layout_marginRight="10sp"
+        android:textSize="20sp"
+        />
+
+    <View
+        android:id="@+id/sdp_spacer0"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@+id/tv_sendToServerPopup"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_percent="0.05"
+        app:layout_constraintHeight_percent="0.01"/>
+
+    <EditText
+        android:id="@+id/ed_searchVillage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/sdp_spacer0"
+        app:layout_constraintStart_toEndOf="@+id/sdp_spacer0"
+        app:layout_constraintHeight_percent="0.1"
+        app:layout_constraintWidth_percent="0.9"
+        android:hint="نام روستا"
+        android:fontFamily="@font/iransans"
+        android:textSize="13sp"
+        android:lines="3"
+        android:minLines="1"
+        android:maxLines="5"
+    />
+
+
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@+id/iv_uploading_anim"
+        android:layout_width="93dp"
+        android:layout_height="148dp"
+        android:src="@drawable/uploading_anim"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_searchVillage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toEndOf="@+id/sdp_spacer0"
+        app:layout_constraintTop_toBottomOf="@+id/ed_searchVillage"
+        app:layout_constraintWidth_percent="0.9"
+        app:layout_constraintHeight_percent="0.78"
+        />
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

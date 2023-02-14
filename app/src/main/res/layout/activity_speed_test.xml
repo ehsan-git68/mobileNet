@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/relativeLayout2"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="ir.gict.payeshapp.activities.SpeedTestActivity"
+    android:background="#1DB7AE"
+    >
+
+    <WebView
+        android:id="@+id/speedView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/background_white_bottom_radius"
+        app:layout_constraintHeight_percent="0.92"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@+id/iv_uploading_anim_speed"
+        android:layout_width="93dp"
+        android:layout_height="148dp"
+        android:src="@drawable/uploading_anim"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <!--    Bottom Bar-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+
+        <TextView
+            android:id="@+id/dt_showHomeBtn"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/font_awesome"
+            android:gravity="center"
+            android:text="\uf060"
+            android:textColor="#fff"
+            android:textSize="20sp"
+            android:visibility="visible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.15"
+            android:onClick="finishActivity"
+            />
+        <View
+            android:id="@+id/spacer_btn1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.2"
+            app:layout_constraintHeight_percent="0.05"
+            />
+        <TextView
+            android:id="@+id/tv_speedStatus"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="invisible"
+            android:gravity="center"
+            android:text="برای ارسال به سرور کلیک کنید"
+            android:background="@drawable/roundbgmtn"
+            android:fontFamily="@font/iransans"
+            app:layout_constraintTop_toBottomOf="@id/spacer_btn1"
+            app:layout_constraintStart_toEndOf="@id/spacer_btn1"
+            app:layout_constraintHeight_percent="0.9"
+            app:layout_constraintWidth_percent="0.6"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+    <!--    send Button-->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="340dp"
+    android:layout_height="480dp"
+    android:layout_gravity="center"
+    app:layout_constraintWidth_percent="0.9"
+    app:layout_constraintHeight_percent="0.7"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#efefef"
+    >
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <TextView
+            android:id="@+id/tv_restHelp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:background="#efefef"
+            app:layout_constraintHeight_percent="0.1"
+            android:textColor="@color/colorPrimaryDark"
+            android:gravity="center_vertical"
+            android:fontFamily="@font/iransans"
+            android:text="شما با فعال کردن این گزینه ، امکان دسترسی به اطلاعات هر دو سیم کارت را خواهید داشت اما ممکن است پارامترهای شبکه به صورت کش شده ارائه شده و هر 10 ثانیه یکبار یا حتی بیشتر بروزرسانی شود.
+(توضیح: سیستم عامل اندروید در نسخه های بالای ده ، محدودیت هایی برای استفاده از منابع سخت افزاری اعمال کرده که این امر باعث شده است که داده ها و پارامترها به صورت کش شده در اختیار نرم افزار پایش قرار بگیرد و دیرهنگام آپدیت شود، برای رفع این مشکل در این اپلیکیشن، از روشی استفاده شده است تا فقط اطلاعات سیم کارت اول آپدیت شود تا در بازه های زمانی کمتر از یک ثانیه اطلاعات شبکه بروزرسانی شود که البته با فعال کردن این گزینه، این روش اعمال نمیشود.)"
+            android:paddingRight="15sp"
+            android:paddingLeft="15sp"
+            android:paddingTop="20sp"
+            />
+    </ScrollView>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

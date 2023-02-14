@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>title1</title>
+        <style>
+            .form-group {
+                margin-bottom: 0.25rem !important;
+            }
+            ul{margin-bottom: 0 !important ;}
+            .form-check-label{padding-right: 3px}
+            .form-check-inline{color: white !important}
+            ul li {
+                border: 0 !important;
+                direction:rtl;
+            }
+            .progress{
+                background-color: #ffcdd2 !important;
+            }
+            #topBar{
+                height:70px ;
+                max-height: 70px;
+                padding-right: 0;
+                padding-left: 0;
+                background-color: #c8e6c9;
+            }
+            #topBar li{
+                background-color: #c8e6c9;
+            }
+
+            #optionsBar .card{
+                background-color: transparent !important;
+            }
+            #optionsBar li{
+                cursor: pointer;
+            }
+
+            .map {
+                height: 100vh ; /* Fallback for browsers that do not support Custom Properties */
+                height: calc(var(--vh, 1vh) * 100) ;
+                width: 100%;
+                margin: 0 auto ;
+            }
+            .navbar .navbar-toggle {
+                border-color: #ff0000;
+                }
+
+            .navbar .navbar-toggle:hover,
+            .navbar .navbar-toggle:focus {
+                background-color: #ff0000;
+            }
+
+            button.navbar-toggler {
+                background-color: #111111;
+                height: 10px !important;
+                width: 10px !important;
+            }
+
+            button.navbar-toggler .icon {
+                background-color: #111;
+                height: 10px !important;
+                width: 10px !important;
+            }
+
+            .error{ color:red; }
+            .leaflet-left .leaflet-control-layers-toggle {
+                background-image: url(../images/satellite.png) !important;
+                background-repeat: no-repeat;
+                background-size: cover !important;
+                width: 40px !important;
+                height: 40px !important;
+                background-color: rgba(0, 0, 0, 0);
+            } */
+            #mainContent{
+                height:100vh;
+            }
+            .row{
+                margin-right: 0 !important;
+                margin-left: -15px !important
+            }
+            .container-fluid{
+                padding-right: 0 !important;
+            }
+            @media (min-width: 800px) {
+                #caroselDiv {
+                    height: 64%
+                }
+            }
+            @media (max-width: 800px) {
+                #introduceDiv {
+                    height: 46%
+                }
+            }
+        </style>
+
+        <link rel="stylesheet" href="css/leaflet.css">
+        <link rel="stylesheet" href="css/L.Control.Basemaps.css">
+
+        <!-- Make sure you put this AFTER Leaflet's CSS -->
+        <script src="js/leaflet.js"></script>
+        <script src="js/index.js"></script>
+        <script src="js/L.Control.Basemaps-min.js"></script>
+        <script src="js/jquery.js"></script>
+        <script src="js/jquery.validate.js"></script>
+        <script src="js/additional-methods.min.js"></script>
+        <script src="js/jquery-3.5.1.min.js"></script>
+        <script src="js/popper.min.js"></script>
+
+    </head>
+
+    <body>
+        <div id="mainContent">
+            <div id="mapBox" ><!-- نقشه -->
+                <div id="map" class="map" ></div>
+            </div>
+        </div>
+
+    </body>
+
+    <script type="text/javascript">
+
+        // defines
+
+
+        var osmUrl='http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+        var osmAttrib='powered by <a href="http://golestan.ict.gov.ir">ICT Golestan</a>©';
+        var osm = new L.TileLayer(osmUrl, { maxZoom: 20, attribution: osmAttrib});
+
+        var googleSat = new L.tileLayer('http://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}',{
+            maxZoom: 20,
+            subdomains:['mt0','mt1','mt2','mt3']
+        });
+
+        var googleSatNo = new L.tileLayer('http://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',{
+            maxZoom: 20,
+            subdomains:['mt0','mt1','mt2','mt3']
+        });
+        var parsiJooMap = new L.tileLayer('https://developers.parsijoo.ir/web-service/v1/map/?type=tile&x={x}&y={y}&z={z}&apikey=627973149c2041b184e31259821d1306', {
+            maxZoom: 21,
+        });
+        var baseLayers = {
+            "نقشه": osm,
+            "ماهواره+مکانها": googleSat,
+            "ماهواره": googleSatNo,
+            "پارسی جو" : parsiJooMap,
+        };
+
+        var map = L.map('map', {
+            center: [31.906346, 53.681936] ,
+            zoom: 4,
+            layers: [osm]
+        });
+        L.control.layers(baseLayers).addTo(map);
+        var layerGroup = L.layerGroup().addTo(map);
+
+        function AddMarker(jsonFromApp , colorizeType , Bound2G1 , Bound2G2, Bound3G1 , Bound3G2 , Bound4G1 , Bound4G2){
+            layerGroup.clearLayers();
+            for (var i=0; i<jsonFromApp.length; i++) {
+
+                var lat = jsonFromApp[i].latitude;
+                var lon= jsonFromApp[i].longitude;
+                if(colorizeType == 'Quality'){
+                    if(jsonFromApp[i].sim1Tech == '2G'){
+                        Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                    }    
+                    
+                    if(jsonFromApp[i].sim1Tech == '3G'){
+                        Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                    } 
+
+                    if(jsonFromApp[i].sim1Tech == '4G'){
+                        if(jsonFromApp[i].sim1Quality >= -16 && jsonFromApp[i].sim1Quality < 0){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'green'}).addTo(layerGroup);
+                            }
+                            else if(jsonFromApp[i].sim1Quality >= -18 && jsonFromApp[i].sim1Quality < -16){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'orange'}).addTo(layerGroup);
+                            }
+                            else if(jsonFromApp[i].sim1Quality < -18 ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'red'}).addTo(layerGroup);
+                            }else if (jsonFromApp.sim1Quality == 2147483647 ||
+                                jsonFromApp[i].sim1Quality == null ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                            }else if(jsonFromApp[i].sim1Quality > 0 ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                            }
+                    }   
+
+                    if(jsonFromApp[i].sim1Tech != '2G' && jsonFromApp[i].sim1Tech != '3G' && jsonFromApp[i].sim1Tech != '4G' ){
+                        Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                    }
+                }
+                else{
+                    if(jsonFromApp[i].sim1Tech == '2G'){
+                        if(colorizeType == 'Generation'){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'blue'}).addTo(layerGroup);
+                        }else{
+                            if(jsonFromApp[i].sim1SignalStrength >= Bound2G1 && jsonFromApp[i].sim1SignalStrength < -49){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'green'}).addTo(layerGroup);
+                            }
+                            else if(jsonFromApp[i].sim1SignalStrength >= Bound2G2 && jsonFromApp[i].sim1SignalStrength < Bound2G1){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'orange'}).addTo(layerGroup);
+                            }
+                            else if(jsonFromApp[i].sim1SignalStrength < Bound2G2 ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'red'}).addTo(layerGroup);
+                            }else if (jsonFromApp.sim1SignalStrength == 2147483647 ||
+                                    jsonFromApp[i].sim1SignalStrength == 0 ||
+                                    jsonFromApp[i].sim1SignalStrength == null ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                            }else if(jsonFromApp[i].sim1SignalStrength >= -48 && jsonFromApp[i].sim1SignalStrength <100 ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                            }
+                        }
+
+                    }
+                    
+                    if(jsonFromApp[i].sim1Tech == '3G'){
+                        if(colorizeType == 'Generation'){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'darkblue'}).addTo(layerGroup);
+                        }else{
+                            if(jsonFromApp[i].sim1SignalStrength >= Bound3G1 && jsonFromApp[i].sim1SignalStrength < -49){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'green'}).addTo(layerGroup);
+                            }
+                            else if(jsonFromApp[i].sim1SignalStrength >= Bound3G2 && jsonFromApp[i].sim1SignalStrength < Bound3G1){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'orange'}).addTo(layerGroup);
+                            }
+                            else if(jsonFromApp[i].sim1SignalStrength < Bound3G2 ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'red'}).addTo(layerGroup);
+                            }else if (jsonFromApp.sim1SignalStrength == 2147483647 ||
+                                    jsonFromApp[i].sim1SignalStrength == 0 ||
+                                    jsonFromApp[i].sim1SignalStrength == null ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                            }else if(jsonFromApp[i].sim1SignalStrength >= -48 && jsonFromApp[i].sim1SignalStrength <100 ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                            }
+                        }
+                    }
+
+                    if(jsonFromApp[i].sim1Tech == '4G'){
+                        if(colorizeType == 'Generation'){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'purple'}).addTo(layerGroup);
+                        }else{
+                            if(jsonFromApp[i].sim1SignalStrength >= Bound4G1 && jsonFromApp[i].sim1SignalStrength < -49){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'green'}).addTo(layerGroup);
+                            }
+                            else if(jsonFromApp[i].sim1SignalStrength >= Bound4G2 && jsonFromApp[i].sim1SignalStrength < Bound4G1){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'orange'}).addTo(layerGroup);
+                            }
+                            else if(jsonFromApp[i].sim1SignalStrength < Bound4G2 ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'red'}).addTo(layerGroup);
+                            }else if (jsonFromApp.sim1SignalStrength == 2147483647 ||
+                                    jsonFromApp[i].sim1SignalStrength == 0 ||
+                                    jsonFromApp[i].sim1SignalStrength == null ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                            }else if(jsonFromApp[i].sim1SignalStrength >= -48 && jsonFromApp[i].sim1SignalStrength <100 ){
+                                Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                            }
+                        }
+                    }
+                    if(jsonFromApp[i].sim1Tech != '2G' && jsonFromApp[i].sim1Tech != '3G' && jsonFromApp[i].sim1Tech != '4G' ){
+                        Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                    }
+                }
+
+                
+                Marker.bindPopup(
+                    "SIM1: "+jsonFromApp[i].sim1Oprator
+                    +"<br>Generation: "+jsonFromApp[i].sim1Tech
+                    +"<br>Strength: "+jsonFromApp[i].sim1SignalStrength
+                    +"<br>Quality: "+jsonFromApp[i].sim1Quality
+                    +"<br>site ID: "+jsonFromApp[i].sim1SiteId
+                    +"<br><hr> SIM2: "+jsonFromApp[i].sim2Oprator
+                    +"<br>Generation: "+jsonFromApp[i].sim2Tech
+                    +"<br>Strength: "+jsonFromApp[i].sim2SignalStrength
+                    +"<br>Quality: "+jsonFromApp[i].sim2Quality
+                    +"<br>site ID: "+jsonFromApp[i].sim2SiteId
+                    +"<br><hr> Latitude: "+jsonFromApp[i].latitude
+                    +"<br>Longitude: "+jsonFromApp[i].longitude
+                );
+            }
+            map.flyTo([jsonFromApp[0].latitude ,jsonFromApp[0].longitude], 14);
+        }
+
+        var zoom_pan_restrictor = 0 ; // for restrict map zoom and pan after first time
+        
+        function AddSingleMarker(jsonFromApp , colorizeType){
+            $('#map').css("height", "25rem");
+            var lat = jsonFromApp.latitude;
+                var lon= jsonFromApp.longitude;
+
+                if(jsonFromApp.sim1Tech == '2G'){
+                    if(colorizeType == 'Generation'){
+                        Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'blue'}).addTo(layerGroup);
+                    }else{
+                        if(jsonFromApp.sim1SignalStrength >= -90 && jsonFromApp.sim1SignalStrength < -49){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'green'}).addTo(layerGroup);
+                        }
+                        else if(jsonFromApp.sim1SignalStrength >= -93 && jsonFromApp.sim1SignalStrength < -90){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'orange'}).addTo(layerGroup);
+                        }
+                        else if(jsonFromApp.sim1SignalStrength < -93 ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'red'}).addTo(layerGroup);
+                        }else if (jsonFromApp.sim1SignalStrength == 2147483647 ||
+                                jsonFromApp.sim1SignalStrength == 0 ||
+                                jsonFromApp.sim1SignalStrength == null ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                        }else if(jsonFromApp.sim1SignalStrength >= -48 && jsonFromApp.sim1SignalStrength <100 ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                        }
+                    }
+
+                }
+                
+                if(jsonFromApp.sim1Tech == '3G'){
+                    if(colorizeType == 'Generation'){
+                        Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'darkblue'}).addTo(layerGroup);
+                    }else{
+                        if(jsonFromApp.sim1SignalStrength >= -105 && jsonFromApp.sim1SignalStrength < -49){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'green'}).addTo(layerGroup);
+                        }
+                        else if(jsonFromApp.sim1SignalStrength >= -113 && jsonFromApp.sim1SignalStrength < -105){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'orange'}).addTo(layerGroup);
+                        }
+                        else if(jsonFromApp.sim1SignalStrength < -113 ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'red'}).addTo(layerGroup);
+                        }else if (jsonFromApp.sim1SignalStrength == 2147483647 ||
+                                jsonFromApp.sim1SignalStrength == 0 ||
+                                jsonFromApp.sim1SignalStrength == null ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                        }else if(jsonFromApp.sim1SignalStrength >= -48 && jsonFromApp.sim1SignalStrength <100 ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                        }
+                    }
+                }
+
+                if(jsonFromApp.sim1Tech == '4G'){
+                    if(colorizeType == 'Generation'){
+                        Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'purple'}).addTo(layerGroup);
+                    }else{
+                        if(jsonFromApp.sim1SignalStrength >= -108 && jsonFromApp.sim1SignalStrength < -49){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'green'}).addTo(layerGroup);
+                        }
+                        else if(jsonFromApp.sim1SignalStrength >= -116 && jsonFromApp.sim1SignalStrength < -108){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'orange'}).addTo(layerGroup);
+                        }
+                        else if(jsonFromApp.sim1SignalStrength < -116 ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'red'}).addTo(layerGroup);
+                        }else if (jsonFromApp.sim1SignalStrength == 2147483647 ||
+                                jsonFromApp.sim1SignalStrength == 0 ||
+                                jsonFromApp.sim1SignalStrength == null ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                        }else if(jsonFromApp.sim1SignalStrength >= -48 && jsonFromApp.sim1SignalStrength <100 ){
+                            Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'gray'}).addTo(layerGroup);
+                        }
+                    }
+                }
+                
+                if(jsonFromApp.sim1Tech != '2G' && jsonFromApp.sim1Tech != '3G' && jsonFromApp.sim1Tech != '4G' ){
+                    Marker = L.circleMarker([lat,lon] ).setRadius(5).setStyle({color: 'black'}).addTo(layerGroup);
+                }
+
+                Marker.bindPopup(
+                    "SIM1: "+jsonFromApp.sim1Oprator
+                    +"<br>Generation: "+jsonFromApp.sim1Tech
+                    +"<br>Strength: "+jsonFromApp.sim1SignalStrength
+                    +"<br>Quality: "+jsonFromApp.sim1Quality
+                    +"<br>site ID: "+jsonFromApp.sim1SiteId
+                    +"<br><hr> SIM2: "+jsonFromApp.sim2Oprator
+                    +"<br>Generation: "+jsonFromApp.sim2Tech
+                    +"<br>Strength: "+jsonFromApp.sim2SignalStrength
+                    +"<br>Quality: "+jsonFromApp.sim2Quality
+                    +"<br>site ID: "+jsonFromApp.sim2SiteId
+                    +"<br><hr> Latitude: "+jsonFromApp.latitude
+                    +"<br>Longitude: "+jsonFromApp.longitude
+                );
+                if(zoom_pan_restrictor == 0 ){
+                    map.flyTo([jsonFromApp.latitude ,jsonFromApp.longitude], 15);
+                    zoom_pan_restrictor = 1 ; 
+                }
+        }
+        
+    </script>
+
+
+</html>
+

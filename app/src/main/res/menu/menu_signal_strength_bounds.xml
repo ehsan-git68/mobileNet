@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    >
+    <item android:id="@+id/tanzim"
+        android:title="استاندارد تنظیم مقررات"/>
+    <item android:id="@+id/signalStrength_st1"
+        android:title="استاندارد کمکی اول">
+    </item>
+
+    <item android:id="@+id/signalStrength_st2"
+        android:title="استاندارد کمکی دوم">
+
+    </item>
+
+</menu>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/relativeLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="ir.gict.payeshapp.activities.OfflineDataActivity"
+    android:background="#1DB7AE">
+
+
+    <!--    <ListView-->
+    <!--        android:id="@+id/lv_offlineDataList"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="match_parent" />-->
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/localDbRecyclerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/background_white_bottom_radius"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.92"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="1" />
+
+    <!--    Bottom Bar-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+
+
+
+        <Button
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:id="@+id/btn_showPoint"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.4"
+            app:layout_constraintHeight_percent="1"
+            android:text=" آرشیو نقطه ای"
+            android:fontFamily="@font/iransans"
+            android:textSize="12sp"
+            android:background="#1DB7AE"
+            android:textColor="@color/colorPrimaryDark"
+            android:onClick="PointType"
+            />
+        <TextView
+            android:id="@+id/tv_startDrivetestActivity"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="visible"
+            android:gravity="center"
+            android:text="\uf3fd"
+            android:textSize="28sp"
+            android:textColor="#fff"
+            android:fontFamily="@font/font_awesome"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.5"
+            app:layout_constraintStart_toEndOf="@id/btn_showPoint"
+            app:layout_constraintWidth_percent="0.2"
+            android:onClick="startDrivetestActivity"
+
+            />
+        <TextView
+            android:id="@+id/tv_startDrivetestActivityTxt"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:text="تست جدید"
+            android:textSize="12sp"
+            android:textColor="#fff"
+            android:fontFamily="@font/iransans"
+            app:layout_constraintTop_toBottomOf="@+id/tv_startDrivetestActivity"
+            app:layout_constraintStart_toStartOf="@id/tv_startDrivetestActivity"
+            app:layout_constraintEnd_toEndOf="@+id/tv_startDrivetestActivity"
+            app:layout_constraintHeight_percent="0.5"
+            android:onClick="startDrivetestActivity"
+
+            />
+        <Button
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:id="@+id/btn_showDrive"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.4"
+            app:layout_constraintHeight_percent="1"
+            android:text=" آرشیو درایوتست"
+            android:fontFamily="@font/iransans"
+            android:textSize="12sp"
+            android:background="@color/colorAccent"
+            android:textColor="@color/colorPrimaryDark"
+            android:onClick="DriveType"
+            />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!--    send Button-->
+</androidx.constraintlayout.widget.ConstraintLayout>

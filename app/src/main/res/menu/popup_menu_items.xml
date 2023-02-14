@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    >
+    <item android:id="@+id/mci_popup_item"
+        android:title="همراه اول"/>
+    <item android:id="@+id/mtn_popup_item"
+        android:title="ایرانسل"/>
+    <item android:id="@+id/hiweb_popup_item"
+        android:title="های وب"/>
+<!--    <item android:id="@+id/auto_popup_item"-->
+<!--        android:title="به انتخاب دستگاه"/>-->
+</menu>

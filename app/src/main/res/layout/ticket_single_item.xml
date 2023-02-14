@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/singleRoutPanel"
+        android:layout_width="match_parent"
+        android:layout_height="48sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_margin="10sp"
+        android:background="@color/lightTeal"
+        >
+
+        <TextView
+            android:id="@+id/tv_ticketTitle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textSize="12sp"
+            android:gravity="right"
+            android:fontFamily="@font/iransans"
+            android:text=""
+            app:layout_constraintWidth_percent="0.75"
+            app:layout_constraintHeight_percent="1"
+            android:textColor="@color/colorPrimaryDark"
+
+            />
+        <TextView
+            android:id="@+id/tv_ticketMonthDay"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/tv_ticketTitle"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:fontFamily="@font/iransans"
+            app:layout_constraintWidth_percent="0.15"
+            app:layout_constraintHeight_percent="0.5"
+            android:textColor="@color/colorPrimary"
+            />
+        <TextView
+            android:id="@+id/tv_ticketYear"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="@+id/tv_ticketMonthDay"
+            app:layout_constraintTop_toBottomOf="@+id/tv_ticketMonthDay"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:fontFamily="@font/iransans"
+            app:layout_constraintWidth_percent="0.15"
+            app:layout_constraintHeight_percent="0.5"
+            android:textColor="@color/colorPrimary"
+            />
+
+        <TextView
+            android:id="@+id/tv_deleteTicket"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/font_awesome"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:text="\uf2ed"
+            app:layout_constraintWidth_percent="0.1"
+            app:layout_constraintHeight_percent="1"
+            android:textColor="@color/colorPrimary"
+            />
+
+
+
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

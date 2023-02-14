@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/singleRoutPanel"
+        android:layout_width="match_parent"
+        android:layout_height="55sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_margin="10sp"
+        android:background="@drawable/light_teal_round_background"
+        >
+
+        <Button
+            android:id="@+id/bt_singleCityText"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textSize="10sp"
+            android:fontFamily="@font/iransans"
+            app:layout_constraintWidth_percent="0.25"
+            android:textColor="@color/colorPrimaryDark"
+            />
+        <Button
+            android:id="@+id/bt_singleVillageCode"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            app:layout_constraintStart_toEndOf="@+id/bt_singleCityText"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textSize="10sp"
+            android:fontFamily="@font/iransans"
+            app:layout_constraintWidth_percent="0.2"
+            android:textColor="@color/colorPrimaryDark"
+            />
+        <TextView
+            android:id="@+id/tv_singleVillageName"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            app:layout_constraintStart_toEndOf="@+id/bt_singleVillageCode"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textSize="12sp"
+            android:gravity="center|right"
+            android:fontFamily="@font/iransans"
+            app:layout_constraintWidth_percent="0.53"
+            android:textColor="@color/colorPrimaryDark"/>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

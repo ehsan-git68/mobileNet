@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/relativeLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="ir.gict.payeshapp.activities.TicketComposeActivity"
+    android:background="@color/colorPrimary">
+
+    <!--    Top Bar-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ticketTopbar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:id="@+id/tv_singleTicketBack"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.15"
+            app:layout_constraintHeight_percent="1"
+            android:text="\uf060"
+            android:fontFamily="@font/font_awesome"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:textColor="#fff"
+            android:onClick="SingleTicketBack"
+            />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:id="@+id/tv_TicketTitle"
+            app:layout_constraintStart_toEndOf="@+id/tv_singleTicketBack"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.85"
+            android:text="لیست تیکت ها"
+            android:fontFamily="@font/iransans"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:textColor="#fff"
+
+            />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_ticket"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bottom_background_light_green"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.82"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ticketTopbar"
+        app:layout_constraintWidth_percent="1"
+/>
+
+    <!--    Bottom Bar-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ticketBottombar"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.97"
+        app:layout_constraintHeight_percent="0.09"
+        app:layout_constraintTop_toBottomOf="@+id/rv_ticket"
+        app:layout_constraintStart_toStartOf="parent"
+        android:background="@drawable/white_btn_background"
+        android:layout_margin="5sp"
+
+        >
+
+        <EditText
+            android:id="@+id/et_messageText"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.87"
+            app:layout_constraintWidth_percent="0.83"
+            android:background="#fff"
+            android:gravity="top"
+            android:lines="10"
+            android:textSize="11sp"
+            android:layout_margin="5sp"
+            android:hint="متن پیام را بنویسید"
+            android:fontFamily="@font/iransans"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:id="@+id/tv_sendTicketIcon"
+            app:layout_constraintTop_toTopOf="@+id/et_messageText"
+            app:layout_constraintStart_toEndOf="@+id/et_messageText"
+            app:layout_constraintBottom_toBottomOf="@+id/et_messageText"
+            app:layout_constraintWidth_percent="0.13"
+            android:text="\uf1d8"
+            android:fontFamily="@font/font_awesome"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:background="#fff"
+            android:textColor="@color/colorPrimaryDark"
+            android:onClick="SendTicket"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1DB7AE"
+    tools:context="ir.gict.payeshapp.activities.LandingActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_landTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHeight_percent="0.15">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_landing_user"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.4"
+            app:layout_constraintHeight_percent="0.4"
+            android:background="@drawable/background_white_bottom_radius_low"
+            >
+            <TextView
+                android:id="@+id/tv_userText"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintHeight_percent="1"
+                app:layout_constraintWidth_percent="0.65"
+                android:text=""
+                android:fontFamily="@font/iransans"
+                android:textColor="@color/colorPrimaryDark"
+                android:gravity="center"
+                android:textSize="12sp"
+                android:onClick="ShowUserPage"/>
+            <TextView
+                android:id="@+id/tv_userLogo"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintStart_toEndOf="@+id/tv_userText"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintHeight_percent="1"
+                app:layout_constraintWidth_percent="0.35"
+                android:text="\uf2bd"
+                android:fontFamily="@font/font_awesome"
+                android:textColor="@color/colorPrimaryDark"
+                android:gravity="center"
+                android:textSize="28sp"/>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/ln_tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:fontFamily="@font/iransans"
+            android:text="سامانه پایش"
+            tools:textColor="@color/colorAccent"
+            android:textSize="18sp"
+            android:gravity="center|bottom"
+            app:layout_constraintHeight_percent="0.3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cl_landing_user"
+
+            />
+
+        <TextView
+            android:id="@+id/ln_tv_sub_title"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:fontFamily="@font/iransans"
+            android:text="پایش وضعیت شبکه همراه کاربران"
+            android:textColor="@color/colorAccent"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="20sp"
+            app:layout_constraintHeight_percent="0.3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ln_tv_title" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/bottom_background_light_green"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.85"
+        android:layout_marginTop="20sp">
+
+        <!--Row 1-->
+        <Space
+            android:id="@+id/ln_spacer00"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.05"
+            app:layout_constraintHeight_percent="0.03"
+            />
+        <LinearLayout
+            android:id="@+id/ln_box1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@+id/ln_spacer00"
+            app:layout_constraintTop_toBottomOf="@+id/ln_spacer00"
+            app:layout_constraintHeight_percent="0.18"
+            app:layout_constraintWidth_percent="0.27"
+            android:orientation="vertical"
+            >
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/white_btn_background">
+
+            <ImageView
+                android:id="@+id/ln_iV_1"
+                android:layout_width="85dp"
+                android:layout_height="86dp"
+                android:layout_margin="5sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="1.0"
+                app:srcCompat="@drawable/newmoon"
+                android:onClick="openSpeedTestActivity"/>
+
+            <ImageView
+                android:id="@+id/ln_iV_1_1"
+                android:layout_width="65dp"
+                android:layout_height="65dp"
+                app:layout_constraintBottom_toBottomOf="@+id/ln_iV_1"
+                app:layout_constraintEnd_toEndOf="@+id/ln_iV_1"
+                app:layout_constraintStart_toStartOf="@+id/ln_iV_1"
+                app:layout_constraintTop_toTopOf="@+id/ln_iV_1"
+                app:srcCompat="@drawable/speedtest_icon"
+                android:onClick="openSpeedTestActivity"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/ln_tv1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/iransans"
+                android:gravity="center"
+                android:text="تست سرعت"
+                android:textAlignment="center"
+                android:textColor="#1DB7AE"
+                android:textSize="14sp"
+                android:onClick="openSpeedTestActivity"/>
+
+        </LinearLayout>
+        <Space
+            android:id="@+id/ln_spacer01"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/ln_box1"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.05"
+            app:layout_constraintHeight_percent="0.03"
+            />
+        <LinearLayout
+            android:id="@+id/ln_box2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@+id/ln_spacer01"
+            app:layout_constraintTop_toBottomOf="@+id/ln_spacer01"
+            app:layout_constraintHeight_percent="0.18"
+            app:layout_constraintWidth_percent="0.27"
+            android:orientation="vertical"
+            android:onClick="openDriveTestActivity">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/white_btn_background">
+
+                <ImageView
+                    android:id="@+id/ln_iV_2"
+                    android:layout_width="85dp"
+                    android:layout_height="86dp"
+                    android:layout_margin="5sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="1.0"
+                    app:srcCompat="@drawable/newmoon" />
+
+                <ImageView
+                    android:id="@+id/ln_iV_1_2"
+                    android:layout_width="57dp"
+                    android:layout_height="50dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ln_iV_2"
+                    app:layout_constraintEnd_toEndOf="@+id/ln_iV_2"
+                    app:layout_constraintStart_toStartOf="@+id/ln_iV_2"
+                    app:layout_constraintTop_toTopOf="@+id/ln_iV_2"
+                    app:srcCompat="@drawable/test_car" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/ln_tv2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/iransans"
+                android:gravity="center"
+                android:text="درایو تست"
+                android:textAlignment="center"
+                android:textColor="#1DB7AE"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+        <Space
+            android:id="@+id/ln_spacer02"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/ln_box2"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.05"
+            app:layout_constraintHeight_percent="0.03"
+            />
+        <LinearLayout
+            android:id="@+id/ln_box3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@+id/ln_spacer02"
+            app:layout_constraintTop_toBottomOf="@+id/ln_spacer02"
+            app:layout_constraintHeight_percent="0.18"
+            app:layout_constraintWidth_percent="0.27"
+            android:orientation="vertical"
+            android:onClick="openMainActivity">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/white_btn_background">
+
+                <ImageView
+                    android:id="@+id/ln_iV_3"
+                    android:layout_width="85dp"
+                    android:layout_height="86dp"
+                    android:layout_margin="5sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="1.0"
+                    app:srcCompat="@drawable/newmoon" />
+
+                <ImageView
+                    android:id="@+id/ln_iV_1_3"
+                    android:layout_width="57dp"
+                    android:layout_height="50dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ln_iV_3"
+                    app:layout_constraintEnd_toEndOf="@+id/ln_iV_3"
+                    app:layout_constraintStart_toStartOf="@+id/ln_iV_3"
+                    app:layout_constraintTop_toTopOf="@+id/ln_iV_3"
+                    app:srcCompat="@drawable/net_stat" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/ln_tv3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/iransans"
+                android:gravity="center"
+                android:text="وضعیت شبکه"
+                android:textAlignment="center"
+                android:textColor="#1DB7AE"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!--Row 2-->
+        <Space
+            android:id="@+id/ln_spacer10"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ln_box1"
+            app:layout_constraintWidth_percent="0.05"
+            app:layout_constraintHeight_percent="0.03"
+            />
+        <LinearLayout
+            android:id="@+id/ln_box4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@+id/ln_spacer10"
+            app:layout_constraintTop_toBottomOf="@+id/ln_spacer10"
+            app:layout_constraintHeight_percent="0.18"
+            app:layout_constraintWidth_percent="0.27"
+            android:orientation="vertical"
+            android:onClick="appSettings">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/white_btn_background">
+
+                <ImageView
+                    android:id="@+id/ln_iV_4"
+                    android:layout_width="85dp"
+                    android:layout_height="86dp"
+                    android:layout_margin="5sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="1.0"
+                    app:srcCompat="@drawable/newmoon" />
+
+                <ImageView
+                    android:id="@+id/ln_iV_1_4"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ln_iV_4"
+                    app:layout_constraintEnd_toEndOf="@+id/ln_iV_4"
+                    app:layout_constraintStart_toStartOf="@+id/ln_iV_4"
+                    app:layout_constraintTop_toTopOf="@+id/ln_iV_4"
+                    app:srcCompat="@drawable/ask" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/ln_tv4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/iransans"
+                android:gravity="center"
+                android:text="تنظیمات+راهنما"
+                android:textAlignment="center"
+                android:textColor="#1DB7AE"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+        <Space
+            android:id="@+id/ln_spacer11"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/ln_box4"
+            app:layout_constraintTop_toTopOf="@+id/ln_spacer10"
+            app:layout_constraintWidth_percent="0.05"
+            app:layout_constraintHeight_percent="0.03"
+            />
+        <LinearLayout
+            android:id="@+id/ln_box5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@+id/ln_spacer11"
+            app:layout_constraintTop_toBottomOf="@+id/ln_spacer11"
+            app:layout_constraintHeight_percent="0.18"
+            app:layout_constraintWidth_percent="0.27"
+            android:orientation="vertical"
+            android:onClick="OpenGictWebsite">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/white_btn_background"
+               >
+
+                <ImageView
+                    android:id="@+id/ln_iV_5"
+                    android:layout_width="85dp"
+                    android:layout_height="86dp"
+                    android:layout_margin="5sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="1.0"
+                    app:srcCompat="@drawable/newmoon"
+                    />
+
+                <ImageView
+                    android:id="@+id/ln_iV_1_5"
+                    android:layout_width="57dp"
+                    android:layout_height="50dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ln_iV_5"
+                    app:layout_constraintEnd_toEndOf="@+id/ln_iV_5"
+                    app:layout_constraintStart_toStartOf="@+id/ln_iV_5"
+                    app:layout_constraintTop_toTopOf="@+id/ln_iV_5"
+                    app:srcCompat="@drawable/link" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/ln_tv5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/iransans"
+                android:gravity="center"
+                android:text= "سامانه تحت وب"
+                android:textAlignment="center"
+                android:textColor="#1DB7AE"
+                android:textSize="14sp"
+                />
+
+        </LinearLayout>
+        <Space
+            android:id="@+id/ln_spacer12"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/ln_box5"
+            app:layout_constraintTop_toTopOf="@+id/ln_spacer10"
+            app:layout_constraintWidth_percent="0.05"
+            app:layout_constraintHeight_percent="0.03"
+            />
+        <LinearLayout
+            android:id="@+id/ln_box6"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@+id/ln_spacer12"
+            app:layout_constraintTop_toBottomOf="@+id/ln_spacer12"
+            app:layout_constraintHeight_percent="0.18"
+            app:layout_constraintWidth_percent="0.27"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/white_btn_background">
+
+                <ImageView
+                    android:id="@+id/ln_iV_6"
+                    android:layout_width="85dp"
+                    android:layout_height="86dp"
+                    android:layout_margin="5sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="1.0"
+                    app:srcCompat="@drawable/newmoon"
+                    android:onClick="openArchiveActivity"/>
+
+                <ImageView
+                    android:id="@+id/ln_iV_1_6"
+                    android:layout_width="57dp"
+                    android:layout_height="50dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ln_iV_6"
+                    app:layout_constraintEnd_toEndOf="@+id/ln_iV_6"
+                    app:layout_constraintStart_toStartOf="@+id/ln_iV_6"
+                    app:layout_constraintTop_toTopOf="@+id/ln_iV_6"
+                    app:srcCompat="@drawable/archive"
+                    android:onClick="openArchiveActivity"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/ln_tv6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/iransans"
+                android:gravity="center"
+                android:text= "آرشیو"
+                android:textAlignment="center"
+                android:textColor="#1DB7AE"
+                android:textSize="14sp"
+                android:onClick="openArchiveActivity"/>
+
+        </LinearLayout>
+
+
+
+
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            app:srcCompat="@drawable/luncher"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
