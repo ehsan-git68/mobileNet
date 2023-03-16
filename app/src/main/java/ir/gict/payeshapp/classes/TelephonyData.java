@@ -165,7 +165,6 @@ public class TelephonyData {
                             }else if(wcdmaCellDetails.getMnc() == 12){telephonyDataMap.put("sim"+SimNumberString+"Oprator" , "Hiweb");
                             }else{telephonyDataMap.put("sim"+SimNumberString+"Oprator" , "unknown"); }
 
-
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
 //                                telephonyDataMap.put("sim"+SimNumberString+"SignalStrength" , wcdmaSignalDetails.getEcNo());
                                 String RscpStr = String.valueOf(wcdmaSignalDetails);
@@ -191,7 +190,13 @@ public class TelephonyData {
                             }else{ telephonyDataMap.put("sim" + SimNumberString + "Arfcn", ""); }
 
                             telephonyDataMap.put("sim"+SimNumberString+"Tech" , "3G");
-                            telephonyDataMap.put("sim" + SimNumberString + "Quality", 33333);
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                telephonyDataMap.put("sim" + SimNumberString + "Quality", wcdmaSignalDetails.getEcNo());
+                            }else {
+                                telephonyDataMap.put("sim" + SimNumberString + "Quality", "-");
+                            }
+
+
                         }
                         else if (info instanceof CellInfoLte) {
                             lteSignalDetails = ((CellInfoLte) info).getCellSignalStrength();

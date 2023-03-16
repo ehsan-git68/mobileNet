@@ -70,35 +70,63 @@ public class TelephonyData4Single {
         }
 
         telephonyManager = (TelephonyManager) context.getSystemService(TELEPHONY_SERVICE);
+
         subscriptionManager = (SubscriptionManager) context.getSystemService(TELEPHONY_SUBSCRIPTION_SERVICE);
-        if (subscriptionManager.getActiveSubscriptionInfoCount() > 0){
-            telephonyDataMap.put( "sim1DisplaySim", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getDisplayName());
-            telephonyDataMap.put("sim1CarrierName", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getCarrierName());
-            Integer subId1 = subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getSubscriptionId();
-            telephonyDataMap.put("sim1IsRoaming", subscriptionManager.isNetworkRoaming(subId1));
-
-            if (subscriptionManager.getActiveSubscriptionInfoCount() > 1){
-                telephonyDataMap.put( "sim2DisplaySim", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getDisplayName());
-                telephonyDataMap.put("sim2CarrierName", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getCarrierName());
-                Integer subId2 = subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getSubscriptionId();
-                telephonyDataMap.put("sim2IsRoaming", subscriptionManager.isNetworkRoaming(subId2));
-
-            }else {
+        Integer numOfActiveSimCard =  subscriptionManager.getActiveSubscriptionInfoCount();
+        Integer subId1 = null;
+        Integer subId2 = null;
+        switch(numOfActiveSimCard) {
+            case 0:
+                telephonyDataMap.put( "sim1DisplaySim", "Not Assign");
+                telephonyDataMap.put("sim1CarrierName", "Not Assign");
                 telephonyDataMap.put( "sim2DisplaySim", "Not Assign");
                 telephonyDataMap.put("sim2CarrierName", "Not Assign");
+                telephonyDataMap.put("sim1IsRoaming", "0");
                 telephonyDataMap.put("sim2IsRoaming", "0");
-            }
+                break;
+            case 2:
+                telephonyDataMap.put( "sim1DisplaySim", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getDisplayName());
+                telephonyDataMap.put("sim1CarrierName", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getCarrierName());
+                subId1 = subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getSubscriptionId();
+                telephonyDataMap.put("sim1IsRoaming", subscriptionManager.isNetworkRoaming(subId1));
+                telephonyDataMap.put( "sim2DisplaySim", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getDisplayName());
+                telephonyDataMap.put("sim2CarrierName", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getCarrierName());
+                subId2 = subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getSubscriptionId();
+                telephonyDataMap.put("sim2IsRoaming", subscriptionManager.isNetworkRoaming(subId2));
+                break;
+            case 1:
+                if (subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0) != null){
+                    telephonyDataMap.put( "sim1DisplaySim", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getDisplayName());
+                    telephonyDataMap.put("sim1CarrierName", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getCarrierName());
+                    subId1 = subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(0).getSubscriptionId();
+                    telephonyDataMap.put("sim1IsRoaming", subscriptionManager.isNetworkRoaming(subId1));
+                    telephonyDataMap.put( "sim2DisplaySim", "Not Assign");
+                    telephonyDataMap.put("sim2CarrierName", "Not Assign");
+                    telephonyDataMap.put("sim2IsRoaming", "0");
 
-        }
-        else {
-            telephonyDataMap.put( "sim1DisplaySim", "Not Assign");
-            telephonyDataMap.put("sim1CarrierName", "Not Assign");
-            telephonyDataMap.put( "sim2DisplaySim", "Not Assign");
-            telephonyDataMap.put("sim2CarrierName", "Not Assign");
-            telephonyDataMap.put("sim1IsRoaming", "0");
-            telephonyDataMap.put("sim2IsRoaming", "0");
+                }else{
+                    // slot 1 is empty and slot2 is Assigned
+                    telephonyDataMap.put( "sim2DisplaySim", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getDisplayName());
+                    telephonyDataMap.put("sim2CarrierName", subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getCarrierName());
+                    subId2 = subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(1).getSubscriptionId();
+                    telephonyDataMap.put("sim2IsRoaming", subscriptionManager.isNetworkRoaming(subId2));
+                    telephonyDataMap.put( "sim1DisplaySim", "Not Assign");
+                    telephonyDataMap.put("sim1CarrierName", "Not Assign");
+                    telephonyDataMap.put("sim1IsRoaming", "0");
 
+                }
+
+                break;
+            default:
+//                telephonyDataMap.put( "sim1DisplaySim", "Not Assign");
+//                telephonyDataMap.put("sim1CarrierName", "Not Assign");
+//                telephonyDataMap.put( "sim2DisplaySim", "Not Assign");
+//                telephonyDataMap.put("sim2CarrierName", "Not Assign");
+//                telephonyDataMap.put("sim1IsRoaming", "0");
+//                telephonyDataMap.put("sim2IsRoaming", "0");
         }
+
+
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && AndroidRestrictionsStatus.equals("0")) {
             cellInfoCallback =  new TelephonyManager.CellInfoCallback() {
@@ -446,8 +474,6 @@ public class TelephonyData4Single {
         return telephonyDataMap;
     }
 
-
-
     // Decimal -> hexadecimal
     public String DecToHex(int dec){
         return String.format("%x", dec);
@@ -457,11 +483,4 @@ public class TelephonyData4Single {
         return Integer.parseInt(hex, 16);
     }
 
-    //        Log.i(TelephonyData4Single.class.getSimpleName(), "getLine1Number: "+ telephonyManager.getLine1Number());
-    //        Log.i(TelephonyData4Single.class.getSimpleName(), "getNetworkOperator: "+ telephonyManager.getNetworkOperator());
-    //        Log.i(TelephonyData4Single.class.getSimpleName(), "getNetworkOperatorName: "+ telephonyManager.getNetworkOperatorName());
-    //        Log.i(TelephonyData4Single.class.getSimpleName(), "getSimOperator: "+ telephonyManager.getSimOperator());
-    //        Log.i(TelephonyData4Single.class.getSimpleName(), "getSimOperatorName: "+ telephonyManager.getSimOperatorName());
-    //        Log.i(TelephonyData4Single.class.getSimpleName(), "isNetworkRoaming: "+ telephonyManager.isNetworkRoaming());
-    //        Log.i(TelephonyData4Single.class.getSimpleName(), "getPhoneCount: "+ telephonyManager.getPhoneCount());
 }

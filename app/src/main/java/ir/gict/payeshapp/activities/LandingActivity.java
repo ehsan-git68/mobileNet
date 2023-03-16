@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -100,9 +101,9 @@ public class LandingActivity extends AppCompatActivity {
     }
 
     public void OpenGictWebsite(View view) {
-        Uri uri = Uri.parse("http://gict.ir/payesh_app_results/"); // missing 'http://' will cause crashed
-        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-//        Intent intent = new Intent(LandingActivity.this , TestActivity.class) ;
+//        Uri uri = Uri.parse("http://gict.ir/payesh_app_results/"); // missing 'http://' will cause crashed
+//        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+        Intent intent = new Intent(LandingActivity.this , TestActivity.class) ;
         startActivity(intent);
     }
 
@@ -199,6 +200,7 @@ public class LandingActivity extends AppCompatActivity {
         alertDialog.setNegativeButton("خیر", new DialogInterface.OnClickListener() {public void onClick(DialogInterface dialog, int which) { dialog.cancel(); } });
         alertDialog.show();
     }
+    @SuppressLint("Range")
     public void checkLocalUser(){
         Cursor cursor = dbHelper.GetUserData() ;
         if (cursor.getCount() > 0 ){

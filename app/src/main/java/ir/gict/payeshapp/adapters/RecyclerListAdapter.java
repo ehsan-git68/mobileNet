@@ -236,6 +236,13 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
 
         }
 
+        if (listType.equals("drive")){
+            bt_addProvinceSelector.setVisibility(View.VISIBLE);
+            tv_addProvinceTxt.setVisibility(View.VISIBLE);
+        }else {
+            bt_addProvinceSelector.setVisibility(View.INVISIBLE);
+            tv_addProvinceTxt.setVisibility(View.INVISIBLE);
+        }
 
         Cursor cursor = dbHelper.GetUserData() ;
         if (cursor.getCount() > 0  ){
@@ -247,20 +254,14 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
             }
             bt_addProvinceSelector.setVisibility(View.GONE);
             tv_addProvinceTxt.setVisibility(View.GONE);
-        }else {
+        }
+        else {
             cl_addVillageDetails.setVisibility(View.GONE);
             bt_addProvinceSelector.setVisibility(View.VISIBLE);
             tv_addProvinceTxt.setVisibility(View.VISIBLE);
         }
-        if (listType.equals("drive")){
-            bt_addProvinceSelector.setVisibility(View.VISIBLE);
-            tv_addProvinceTxt.setVisibility(View.VISIBLE);
-        }else {
-            bt_addProvinceSelector.setVisibility(View.INVISIBLE);
-            tv_addProvinceTxt.setVisibility(View.INVISIBLE);
-        }
-        cursor.close();
 
+        cursor.close();
         dialog.show();
 
         tv_deleteVillIcon.setOnClickListener(new View.OnClickListener() {
@@ -274,7 +275,10 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
         popupSendBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (listType.equals("drive") && bt_addProvinceSelector.getText().toString().equals("انتخاب کنید")){
+                Cursor cursor = dbHelper.GetUserData() ;
+                if (listType.equals("drive")&&
+                        cursor.getCount() == 0 &&
+                        bt_addProvinceSelector.getText().toString().equals("انتخاب کنید")){
                     Toast.makeText(context, "لطفا استان محل انجام تست را مشخص کنید", Toast.LENGTH_LONG).show();
                 }else {
                     address = ed_sendDrivetest.getText().toString() ;
@@ -286,7 +290,6 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
                             iv_uploading_anim ,
                             String.valueOf(tv_addVillKeyTxt.getText()),
                             String.valueOf(bt_addProvinceSelector.getText())
-
                     );
                     sendDataToOnlineDb.FetchMapData();
                 }

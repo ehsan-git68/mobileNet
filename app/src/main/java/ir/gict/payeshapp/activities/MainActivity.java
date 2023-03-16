@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
@@ -167,6 +168,12 @@ public class MainActivity extends AppCompatActivity  {
 
     public void setTelephonyData() {
 
+//        ConnectivityManager cm = (ConnectivityManager)this.getSystemService(CONNECTIVITY_SERVICE);
+//        NetworkCapabilities nc = cm.getNetworkCapabilities(cm.getActiveNetwork());
+//        int downSpeed = nc.getLinkDownstreamBandwidthKbps();
+//        int upSpeed = nc.getLinkUpstreamBandwidthKbps();
+//        Toast.makeText(this, "downSpeed: "+ downSpeed +" Kbps &&  - upSpeed: "+upSpeed+ " Kbps" , Toast.LENGTH_LONG).show();
+
         telephonyDataMap = telephonyData.FindTelephonyData();
         sim1Oprator = String.valueOf(telephonyDataMap.get("sim1Oprator"));
         sim2Oprator = String.valueOf(telephonyDataMap.get("sim2Oprator"));
@@ -250,15 +257,15 @@ public class MainActivity extends AppCompatActivity  {
         if (sim1Technology.equals("4G")) {
             sim1Pr8.setText("rsrq: " + String.valueOf(telephonyDataMap.get("sim1Quality")));
             ssGoodRang = -108 ; ssMidRang = -116 ;
-        } else {
+        } else if(sim1Technology.equals("3G")){
+            sim1Pr8.setText("Ec/No: " + String.valueOf(telephonyDataMap.get("sim1Quality")));
+            ssGoodRang = -105 ; ssMidRang = -113 ;
+        } else if(sim1Technology.equals("2G")){
             sim1Pr8.setVisibility(View.INVISIBLE);
-            if (sim1Technology.equals("3G")) {
-                ssGoodRang = -105 ; ssMidRang = -113 ;
-            }else if (sim1Technology.equals("2G")) {
-                ssGoodRang = -90 ; ssMidRang = -93 ;
-            }else { // for No sim
-                ssGoodRang = -90 ; ssMidRang = -93 ;
-            }
+            ssGoodRang = -90 ; ssMidRang = -93 ;
+        } else {// for No sim
+            sim1Pr8.setVisibility(View.INVISIBLE);
+            ssGoodRang = -90 ; ssMidRang = -93 ;
         }
         if (sim1StrengthValue > -140 && sim1StrengthValue < ssMidRang) {
             hc_signalLevelBarValue.setBackgroundResource(R.drawable.weak_round_background);
@@ -270,18 +277,18 @@ public class MainActivity extends AppCompatActivity  {
             hc_signalLevelBarValue.setBackgroundResource(R.drawable.weak_round_background);
         }
 
-        if (sim2Technology.equals("4G")){
-            sim2Pr8.setText("rsrq: " +String.valueOf(telephonyDataMap.get("sim2Quality")));
+        if (sim2Technology.equals("4G")) {
+            sim2Pr8.setText("rsrq: " + String.valueOf(telephonyDataMap.get("sim2Quality")));
             ssGoodRang2 = -108 ; ssMidRang2 = -116 ;
-        }else {
+        } else if(sim2Technology.equals("3G")){
+            sim2Pr8.setText("Ec/No: " + String.valueOf(telephonyDataMap.get("sim2Quality")));
+            ssGoodRang2 = -105 ; ssMidRang2 = -113 ;
+        } else if(sim2Technology.equals("2G")){
             sim2Pr8.setVisibility(View.INVISIBLE);
-            if (sim2Technology.equals("3G")) {
-                ssGoodRang2 = -105 ; ssMidRang2 = -113 ;
-            }else if (sim2Technology.equals("2G")) {
-                ssGoodRang2 = -90 ; ssMidRang2 = -93 ;
-            }else { // for single sim
-                ssGoodRang2 = -90 ; ssMidRang2 = -93 ;
-            }
+            ssGoodRang2 = -90 ; ssMidRang2 = -93 ;
+        } else {// for No sim
+            sim2Pr8.setVisibility(View.INVISIBLE);
+            ssGoodRang2 = -90 ; ssMidRang2 = -93 ;
         }
 
         if (sim2StrengthValue > -140 && sim2StrengthValue < ssMidRang2) {

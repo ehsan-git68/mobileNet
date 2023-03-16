@@ -470,7 +470,6 @@ public class DriveTestActivity extends AppCompatActivity {
 
     public void ShowMapWhileTesting(){
         map = (WebView) findViewById(R.id.wv_testingMapView) ;
-
         routCursor =  dbHelper.ShowSingleDriveRout(routId , "drive");
         finalJson =  ConvertCursor2Json(routCursor);
         prepareWebview();

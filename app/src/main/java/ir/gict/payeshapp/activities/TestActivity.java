@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 import android.os.Handler;
+import android.telephony.SubscriptionManager;
 import android.widget.TextView;
 
 
@@ -27,16 +28,23 @@ public class TestActivity extends AppCompatActivity {
         handler = new Handler();
         telephonyDataForTest = new TelephonyDataForTest(TestActivity.this);
         final int delay = 1000;
-        runnable = new Runnable() {
-            public void run() {
-                tv_callBack.setText(telephonyDataForTest.CallbackTelephonyData());
-                tv_simple.setText(telephonyDataForTest.SimpleTelephonyData());
-                handler.postDelayed(this, delay);
-            }
-        };
-        handler.postDelayed(runnable, delay);
+//        runnable = new Runnable() {
+//            public void run() {
+//                tv_callBack.setText(telephonyDataForTest.CallbackTelephonyData());
+//                tv_simple.setText(telephonyDataForTest.SimpleTelephonyData());
+//                handler.postDelayed(this, delay);
+//            }
+//        };
+//        handler.postDelayed(runnable, delay);
 //        ThreadExecutor minThreadExecutor;
 
     }
+
+    private final SubscriptionManager.OnSubscriptionsChangedListener mSubscriptionListener = new SubscriptionManager.OnSubscriptionsChangedListener() {
+        @Override
+        public void onSubscriptionsChanged() {
+            tv_callBack.setText(telephonyDataForTest.CallbackTelephonyData());
+        }
+    };
 
 }
