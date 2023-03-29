@@ -6,6 +6,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -41,6 +42,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import ir.gict.payeshapp.BuildConfig;
+import ir.gict.payeshapp.classes.Telephony4Point;
 import ir.gict.payeshapp.helper.DatabaseHelper;
 import ir.gict.payeshapp.services.ForegroundService;
 import ir.gict.payeshapp.services.GpsTracker;
@@ -64,7 +66,7 @@ public class MainActivity extends AppCompatActivity  {
     RequestQueue requestQueue;
     ProgressBar progressBar;
     GpsTracker gpsTracker;
-    TelephonyData telephonyData;
+    Telephony4Point telephonyData;
     Map telephonyDataMap,telephonyDataMapForOfflineAndVolley ;
     Handler handler ;
     Runnable runnable ;
@@ -93,7 +95,7 @@ public class MainActivity extends AppCompatActivity  {
                     finish();
                     startActivity(getIntent());
                 }
-            }, 10000);
+            }, 1000);
 
         }
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
@@ -146,7 +148,7 @@ public class MainActivity extends AppCompatActivity  {
         requestQueue = Volley.newRequestQueue(getApplicationContext());
         androidVersion = String.valueOf(Build.VERSION.RELEASE);
         phoneModel = Build.MANUFACTURER + " - " + Build.MODEL;
-        telephonyData = new TelephonyData(this);
+        telephonyData = new Telephony4Point(this);
         try {
             setTelephonyData();
         }catch (Exception e){}
@@ -493,6 +495,7 @@ public class MainActivity extends AppCompatActivity  {
         else{return false; }
     }
 
+    @SuppressLint("Range")
     public void SetLocalUserData(){
         Cursor cursor = dbHelper.GetUserData() ;
 

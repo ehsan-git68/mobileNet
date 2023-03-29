@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Map;
 
 public class TelephonyDataForTest {
-    String AllDetailTxt;
+    String AllDetailTxt2;
     private Context context;
     private TelephonyManager telephonyManager;
 
@@ -44,6 +44,7 @@ public class TelephonyDataForTest {
     }
 
     public String CallbackTelephonyData() {
+        String AllDetailTxt;
 
         if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return null;
@@ -55,30 +56,79 @@ public class TelephonyDataForTest {
             cellInfoCallback =  new TelephonyManager.CellInfoCallback() {
                 @Override
                 public void onCellInfo(@NonNull List<CellInfo> list) {
-                    cellInfo = list ;
-                    AllDetailTxt= "";
-                    for(int i = 0 ;  i<cellInfo.size() ; i++){
-                        String str = cellInfo.get(i).toString();
-                        if (str.contains("mRegistered=YES")){
-                            AllDetailTxt = AllDetailTxt+"\n\n"+str;
-                        }
-                    }
+//                    cellInfo = list ;
+//                    AllDetailTxt= "";
+//                    for(int i = 0 ;  i<cellInfo.size() ; i++){
+//                        String str = cellInfo.get(i).toString();
+//                        if (str.contains("mRegistered=YES")){
+//                            AllDetailTxt = AllDetailTxt+"\n\n"+str;
+//                        }
+//                    }
                 }
             };
             telephonyManager.requestCellInfoUpdate(context.getMainExecutor(),cellInfoCallback);
+            telephonyManager.createForSubscriptionId(2).requestCellInfoUpdate(context.getMainExecutor(),cellInfoCallback);
         }else{
             AllDetailTxt = "Less than Android 10";
         }
 
+        cellInfo = telephonyManager.getAllCellInfo();
+        AllDetailTxt = "";
+        for(int i = 0 ;  i<cellInfo.size() ; i++){
+            String str = cellInfo.get(i).toString();
+            if (str.contains("mRegistered=YES")){
+                AllDetailTxt = AllDetailTxt+"\n\n"+str;
+            }
+        }
+
+
+
+
+
+
+//
+//
+//        AllDetailTxt= "";
+        // Register callback for SIM 1
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+//            telephonyManager.requestCellInfoUpdate(context.getMainExecutor(), new TelephonyManager.CellInfoCallback() {
+//                @Override
+//                public void onCellInfo(@NonNull List<CellInfo> list) {
+//
+//                }
+//
+//            });
+            // Register callback for SIM 2
+//            telephonyManager.createForSubscriptionId(2).requestCellInfoUpdate(context.getMainExecutor(), new TelephonyManager.CellInfoCallback() {
+//                @Override
+//                public void onCellInfo(@NonNull List<CellInfo> list) {
+//                    // Handle cell info for SIM 2
+//                    cellInfo = list ;
+//
+//                    for(int i = 0 ;  i<cellInfo.size() ; i++){
+//                        String str = cellInfo.get(i).toString();
+//                        if (str.contains("mRegistered=YES")){
+//                            AllDetailTxt = AllDetailTxt+"\n\n"+str;
+//                        }
+//                    }
+//                }
+//            });
+        }
+
+
         return AllDetailTxt;
+
+
 
     }
     public String SimpleTelephonyData() {
+        String AllDetailTxt;
 
         if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return null;
         }
         telephonyManager = (TelephonyManager) context.getSystemService(TELEPHONY_SERVICE);
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             telephonyManager = telephonyManager.createForSubscriptionId(1);
         }
@@ -95,6 +145,62 @@ public class TelephonyDataForTest {
         return AllDetailTxt;
 
     }
+
+
+//    public String CallbackSim1() {
+//
+//        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+//            return null;
+//        }
+//
+//        telephonyManager = (TelephonyManager) context.getSystemService(TELEPHONY_SERVICE);
+//
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+//            cellInfoCallback =  new TelephonyManager.CellInfoCallback() {
+//                @Override
+//                public void onCellInfo(@NonNull List<CellInfo> list) {
+//
+//                    cellInfo = list ;
+//                    AllDetailTxt2= "";
+//                    for(int i = 0 ;  i<cellInfo.size() ; i++){
+//                        String str = cellInfo.get(i).toString();
+//                        if (str.contains("mRegistered=YES")){
+//                            AllDetailTxt2 = AllDetailTxt2+"\n\n"+str;
+//                        }
+//                    }
+//                }
+//            };
+//            telephonyManager.requestCellInfoUpdate(context.getMainExecutor(),cellInfoCallback);
+//        }else{
+//            AllDetailTxt2 = "Less than Android 10";
+//        }
+//        return AllDetailTxt2;
+//    }
+//    public String CallbackSim2() {
+//        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+//            return null;
+//        }
+//        telephonyManager = (TelephonyManager) context.getSystemService(TELEPHONY_SERVICE);
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+//            cellInfoCallback =  new TelephonyManager.CellInfoCallback() {
+//                @Override
+//                public void onCellInfo(@NonNull List<CellInfo> list) {
+//                    cellInfo = list ;
+//                    AllDetailTxt2= "";
+//                    for(int i = 0 ;  i<cellInfo.size() ; i++){
+//                        String str = cellInfo.get(i).toString();
+//                        if (str.contains("mRegistered=YES")){
+//                            AllDetailTxt2 = AllDetailTxt2+"\n\n"+str;
+//                        }
+//                    }
+//                }
+//            };
+//            telephonyManager.createForSubscriptionId(2).requestCellInfoUpdate(context.getMainExecutor(),cellInfoCallback);
+//        }else{
+//            AllDetailTxt2 = "Less than Android 10";
+//        }
+//        return AllDetailTxt2;
+//    }
 
 
 

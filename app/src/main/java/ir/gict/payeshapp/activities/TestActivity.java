@@ -13,7 +13,6 @@ import ir.gict.payeshapp.classes.TelephonyDataForTest;
 
 public class TestActivity extends AppCompatActivity {
     TelephonyDataForTest telephonyDataForTest;
-
     Handler handler;
     Runnable runnable;
     TextView tv_callBack ,tv_simple ;
@@ -28,23 +27,24 @@ public class TestActivity extends AppCompatActivity {
         handler = new Handler();
         telephonyDataForTest = new TelephonyDataForTest(TestActivity.this);
         final int delay = 1000;
-//        runnable = new Runnable() {
-//            public void run() {
-//                tv_callBack.setText(telephonyDataForTest.CallbackTelephonyData());
+        runnable = new Runnable() {
+            public void run() {
+                tv_callBack.setText(telephonyDataForTest.CallbackTelephonyData());
 //                tv_simple.setText(telephonyDataForTest.SimpleTelephonyData());
-//                handler.postDelayed(this, delay);
-//            }
-//        };
-//        handler.postDelayed(runnable, delay);
-//        ThreadExecutor minThreadExecutor;
+                handler.postDelayed(this, delay);
+            }
+        };
+        handler.postDelayed(runnable, delay);
 
+//        SubscriptionManager.from(this).addOnSubscriptionsChangedListener(mSubscriptionListener);
     }
 
-    private final SubscriptionManager.OnSubscriptionsChangedListener mSubscriptionListener = new SubscriptionManager.OnSubscriptionsChangedListener() {
-        @Override
-        public void onSubscriptionsChanged() {
-            tv_callBack.setText(telephonyDataForTest.CallbackTelephonyData());
-        }
-    };
+//    private final SubscriptionManager.OnSubscriptionsChangedListener mSubscriptionListener = new SubscriptionManager.OnSubscriptionsChangedListener() {
+//        @Override
+//        public void onSubscriptionsChanged() {
+//            tv_callBack.setText(telephonyDataForTest.CallbackTelephonyData());
+//            tv_simple.setText(telephonyDataForTest.SimpleTelephonyData());
+//        }
+//    };
 
 }

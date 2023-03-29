@@ -32,7 +32,7 @@ import java.util.Map;
 
 import ir.gict.payeshapp.helper.DatabaseHelper;
 
-public class TelephonyData4Dual {
+public class TelephonyData4DualDrive {
     private Context context ;
     public String Strength = "111";
 
@@ -54,7 +54,7 @@ public class TelephonyData4Dual {
     Map telephonyDataMap = new HashMap();
     TelephonyManager.CellInfoCallback cellInfoCallback ;
 
-    public TelephonyData4Dual(@Nullable Context context) {
+    public TelephonyData4DualDrive(@Nullable Context context) {
         this.context = context ;
         databaseHelper = new DatabaseHelper(context) ;
         AndroidRestrictionsStatus = databaseHelper.GetSetting("ignoreAndroidRestrictions");
