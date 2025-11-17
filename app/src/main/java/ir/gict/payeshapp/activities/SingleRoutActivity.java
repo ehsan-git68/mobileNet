@@ -31,7 +31,7 @@ import org.apache.poi.hssf.usermodel.HSSFCell;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.apache.poi.hssf.util.HSSFRegionUtil;
+//import org.apache.poi.hssf.util.HSSFRegionUtil;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -51,18 +51,18 @@ import saman.zamani.persiandate.PersianDateFormat;
 
 public class SingleRoutActivity extends AppCompatActivity {
     TextView tv_colorizeTxt,tv_colorize , tv_excelExport , tv_excelExportTxt , tv_rootStatus , tv_rootStatusTxt ,tv_formal  ;
-    TextView tv_changeBounds,tv_changeBoundsTxt ;
+    TextView tv_changeBounds,tv_changeBoundsTxt , tv_changeSim ,tv_changeSimTxt ;
     TextView tv_help2GGreenTxt , tv_help2GOrangeTxt , tv_help2GRedTxt ;
     TextView tv_help3GGreenTxt , tv_help3GOrangeTxt , tv_help3GRedTxt ;
-    TextView tv_help4GGreenTxt , tv_help4GOrangeTxt , tv_help4GRedTxt ;
+    TextView tv_help4GGreenTxt , tv_help4GOrangeTxt , tv_help4GRedTxt  ;
     TextView tv_helpRsrqGreenTxt , tv_helpRsrqOrangeTxt , tv_helpRsrqRedTxt ;
     Cursor routCursor;
     ArrayList itemsArray;
     ListView singleRouteList;
     DatabaseHelper dbHelper ;
     WebView map;
-    String colorizeType ,testType , currentColorizeType = "Level";
-    Integer uniqueId ;
+    String colorizeType ,testType , currentColorizeType = "Level"   ;
+    Integer uniqueId , simNumber = 1;
     Integer Bound2G1=-90,Bound2G2=-93,Bound3G1=-105,Bound3G2=-113,Bound4G1=-108,Bound4G2=-116 ;
     Integer BoundRsrq1=-16,BoundRsrq2=-18 ;
     private File filePath ;
@@ -87,11 +87,11 @@ public class SingleRoutActivity extends AppCompatActivity {
         uniqueId =  getIntent().getIntExtra("uniqueId" , 100);
         testType =  getIntent().getStringExtra("testType" );
 
-        colorizeType =  getIntent().getStringExtra("colorizeType" );
+        currentColorizeType =  getIntent().getStringExtra("colorizeType" );
         filePath = new File(Environment.getExternalStorageDirectory()+"/payesh_"+uniqueId+"_"+new Random().nextInt(999)+".xls");
         dbHelper = new DatabaseHelper(this);
 
-        routCursor =  dbHelper.ShowSingleDriveRout(uniqueId , testType);
+        routCursor =  dbHelper.ShowSingleTest(uniqueId , testType);
         finalJson =  ConvertCursor2Json(routCursor);
 
         itemsArray = new ArrayList();
@@ -123,6 +123,9 @@ public class SingleRoutActivity extends AppCompatActivity {
         tv_helpRsrqGreenTxt =  findViewById(R.id.tv_helpRsrqGreenTxt) ;
         tv_helpRsrqOrangeTxt =  findViewById(R.id.tv_helpRsrqOrangeTxt) ;
         tv_helpRsrqRedTxt =  findViewById(R.id.tv_helpRsrqRedTxt) ;
+        tv_changeSim =  findViewById(R.id.tv_changeSim) ;
+        tv_changeSimTxt =  findViewById(R.id.tv_changeSimTxt) ;
+
         SetHelpValues();
         prepareWebview();
         initWebViewClients();
@@ -137,6 +140,12 @@ public class SingleRoutActivity extends AppCompatActivity {
             tv_colorize.setVisibility(View.INVISIBLE);
             tv_rootStatus.setVisibility(View.INVISIBLE);
             tv_rootStatusTxt.setVisibility(View.INVISIBLE);
+            if (testType.equals("speed")){
+                tv_changeBounds.setVisibility(View.INVISIBLE);
+                tv_changeBoundsTxt.setVisibility(View.INVISIBLE);
+                tv_changeSim.setVisibility(View.INVISIBLE);
+                tv_changeSimTxt.setVisibility(View.INVISIBLE);
+            }
         }
 
     }
@@ -216,7 +225,11 @@ public class SingleRoutActivity extends AppCompatActivity {
     }
 
     private void helloJs(){
-        map.evaluateJavascript("javascript:AddMarker("+finalJson+",`"+colorizeType+"`,"+Bound2G1+","+Bound2G2+","+Bound3G1+","+Bound3G2+","+Bound4G1+","+Bound4G2+");", null);
+        if (testType.equals("speed")){
+            map.evaluateJavascript("javascript:AddSpeedTestMarker("+finalJson+");", null);
+        }else{
+            map.evaluateJavascript("javascript:AddMarker("+finalJson+","+simNumber+",`"+currentColorizeType+"`,"+Bound2G1+","+Bound2G2+","+Bound3G1+","+Bound3G2+","+Bound4G1+","+Bound4G2+");", null);
+        }
     }
 
     public JSONArray ConvertCursor2Json(Cursor cursor) {
@@ -240,6 +253,7 @@ public class SingleRoutActivity extends AppCompatActivity {
             cursor.moveToNext();
         }
         cursor.close();
+        Log.d("#######resultSet" , resultSet.toString());
         return resultSet;
 
     }
@@ -252,6 +266,7 @@ public class SingleRoutActivity extends AppCompatActivity {
         Intent intent = new Intent(this , SingleRoutStatisticsActivity.class);
 
         intent.putExtra("routId" , uniqueId);
+        intent.putExtra("simNumber" , simNumber);
         intent.putExtra("type" , "level");
         intent.putExtra("Bound2G1" , Bound2G1);
         intent.putExtra("Bound2G2" , Bound2G2);
@@ -266,6 +281,7 @@ public class SingleRoutActivity extends AppCompatActivity {
         this.startActivity(intent);
     }
 
+    @SuppressLint("Range")
     public void ExcelExport(View view) {
 
         ActivityCompat.requestPermissions(this ,new String[]
@@ -275,7 +291,7 @@ public class SingleRoutActivity extends AppCompatActivity {
                 } ,
                 PackageManager.PERMISSION_GRANTED);
 
-        Cursor cursor =  dbHelper.ShowSingleDriveRout(uniqueId, testType);
+        Cursor cursor =  dbHelper.ShowSingleTest(uniqueId, testType);
 
 
         totalSamples = cursor.getCount() ;
@@ -285,10 +301,10 @@ public class SingleRoutActivity extends AppCompatActivity {
         String jalaliDate = ConvertTimestampToShamsi((long)cursor.getColumnIndex("testDate") );
         Toast.makeText(this, "String: "+String.valueOf(cursor.getColumnIndex("testDate")), Toast.LENGTH_SHORT).show();
         Toast.makeText(this, "long: "+String.valueOf((long) cursor.getColumnIndex("testDate")), Toast.LENGTH_SHORT).show();
-        String phoneModel = cursor.getString(cursor.getColumnIndex("phoneModel"));
+        @SuppressLint("Range") String phoneModel = cursor.getString(cursor.getColumnIndex("phoneModel"));
 
         while(cursor.isAfterLast() == false) {
-            Integer innerstr = Integer.valueOf(cursor.getString(cursor.getColumnIndex("sim1SignalStrength")));
+            @SuppressLint("Range") Integer innerstr = Integer.valueOf(cursor.getString(cursor.getColumnIndex("sim1SignalStrength")));
 
             if (cursor.getString(cursor.getColumnIndex("sim1Tech")).equals("2G")) {
                 total2g = total2g + 1;
@@ -612,8 +628,7 @@ public class SingleRoutActivity extends AppCompatActivity {
             tv_changeBoundsTxt.setVisibility(View.INVISIBLE);
             sr_secondaryHelpBar.setVisibility(View.VISIBLE);
             sr_helpBar.setVisibility(View.INVISIBLE);
-
-            map.evaluateJavascript("javascript:AddMarker("+finalJson+",`Generation`,"+Bound2G1+","+Bound2G2+","+Bound3G1+","+Bound3G2+","+Bound4G1+","+Bound4G2+");", null);
+            helloJs();
         }else if (currentColorizeType.equals("Generation")) {
             tv_colorizeTxt.setText("RSRQ");
             currentColorizeType = "Quality" ;
@@ -622,7 +637,7 @@ public class SingleRoutActivity extends AppCompatActivity {
             sr_secondaryHelpBar.setVisibility(View.INVISIBLE);
             sr_helpBar.setVisibility(View.INVISIBLE);
             sr_thirdHelpBar.setVisibility(View.VISIBLE);
-            map.evaluateJavascript("javascript:AddMarker("+finalJson+",`Quality`,"+Bound2G1+","+Bound2G2+","+Bound3G1+","+Bound3G2+","+Bound4G1+","+Bound4G2+");", null);
+            helloJs();
         } else {
             tv_colorizeTxt.setText("سطح سیگنال");
             currentColorizeType = "Level" ;
@@ -631,18 +646,32 @@ public class SingleRoutActivity extends AppCompatActivity {
             sr_secondaryHelpBar.setVisibility(View.INVISIBLE);
             sr_helpBar.setVisibility(View.VISIBLE);
             sr_thirdHelpBar.setVisibility(View.INVISIBLE);
-            map.evaluateJavascript("javascript:AddMarker("+finalJson+",`Level`,"+Bound2G1+","+Bound2G2+","+Bound3G1+","+Bound3G2+","+Bound4G1+","+Bound4G2+");", null);
+            helloJs();
 
         }
         routCursor.close();
 
     }
 
+    public void ChangeSimcard(View view) {
+
+        if (simNumber==1){
+            tv_changeSimTxt.setText("سیم2");
+            simNumber = 2 ;
+            helloJs();
+        }else if (simNumber==2) {
+            tv_changeSimTxt.setText("سیم1");
+            simNumber = 1 ;
+            helloJs();
+        } else {}
+
+    }
+
     private void setRegionBorderWithMedium(CellRangeAddress region,HSSFWorkbook workbook, HSSFSheet sheet) {
-        HSSFRegionUtil.setBorderBottom(1,region , sheet , workbook);
-        HSSFRegionUtil.setBorderLeft(1 ,region , sheet , workbook);
-        HSSFRegionUtil.setBorderRight(1 ,region , sheet , workbook);
-        HSSFRegionUtil.setBorderTop(1 ,region , sheet , workbook);
+//        HSSFRegionUtil.setBorderBottom(1,region , sheet , workbook);
+//        HSSFRegionUtil.setBorderLeft(1 ,region , sheet , workbook);
+//        HSSFRegionUtil.setBorderRight(1 ,region , sheet , workbook);
+//        HSSFRegionUtil.setBorderTop(1 ,region , sheet , workbook);
 
 
     }
@@ -676,8 +705,7 @@ public class SingleRoutActivity extends AppCompatActivity {
                         break;
 
                 }
-
-                map.evaluateJavascript("javascript:AddMarker("+finalJson+",`Level`,"+Bound2G1+","+Bound2G2+","+Bound3G1+","+Bound3G2+","+Bound4G1+","+Bound4G2+");", null);
+                helloJs();
                 SetHelpValues();
                 sr_helpBar.setVisibility(View.VISIBLE);
 

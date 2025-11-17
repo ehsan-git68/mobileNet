@@ -30,7 +30,7 @@
             android:enabled="true"
             android:exported="true"></service>
         <activity
-            android:name=".activities.TestActivity2"
+            android:name=".trashes.TestActivity2"
             android:exported="true" />
         <activity
             android:name=".activities.UserPageActivity"
@@ -78,7 +78,12 @@
             android:exported="true"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".activities.DriveTestActivity"
+            android:name=".trashes.DriveTestActivity"
+            android:configChanges="orientation"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activities.DriveActivity"
             android:configChanges="orientation"
             android:exported="true"
             android:screenOrientation="portrait" />
@@ -105,7 +110,7 @@
             android:value="true" />
 
         <activity
-            android:name=".activities.MainActivity"
+            android:name=".activities.PointActivity"
             android:configChanges="orientation"
             android:screenOrientation="portrait" />
     </application>

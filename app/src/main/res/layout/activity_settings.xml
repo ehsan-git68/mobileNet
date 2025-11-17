@@ -111,7 +111,8 @@
                     android:layout_height="0dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/st_spacer2"
-                    app:layout_constraintHeight_percent="0.08">
+                    app:layout_constraintHeight_percent="0.08"
+                    android:visibility="gone">
 
                     <Switch
                         android:id="@+id/sw_androidRestrictionsStatus"
@@ -165,7 +166,6 @@
                         android:text="\uf070"/>
                 </androidx.constraintlayout.widget.ConstraintLayout>
                 <TextView
-
                     android:id="@+id/st_spacer3"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
@@ -173,9 +173,10 @@
                     app:layout_constraintHeight_percent="0.003"
                     android:gravity="center"
                     app:layout_constraintTop_toBottomOf="@+id/cl_settingsCat2"
+                    android:visibility="gone"
                     />
 
-                <!--row2-->
+                <!--row3-->
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/cl_settingsCat3"
                     android:layout_width="match_parent"

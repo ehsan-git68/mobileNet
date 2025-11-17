@@ -14,16 +14,90 @@
     <!--        android:id="@+id/lv_offlineDataList"-->
     <!--        android:layout_width="match_parent"-->
     <!--        android:layout_height="match_parent" />-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_offTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHeight_percent="0.07"
+        android:background="@color/colorPrimary">
 
+        <TextView
+            android:id="@+id/tv_deleteAllIcon"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="visible"
+            android:gravity="center"
+            android:text="\uf1f8"
+            android:textSize="28sp"
+            android:textColor="#fff"
+            android:fontFamily="@font/font_awesome"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.7"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_percent="0.2"
+            android:onClick="deleteAllTest"
+
+            />
+        <TextView
+            android:id="@+id/tv_deleteAllTxt"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:text="حذف همه"
+            android:textSize="12sp"
+            android:textColor="#fff"
+            android:fontFamily="@font/iransans"
+            app:layout_constraintTop_toBottomOf="@+id/tv_deleteAllIcon"
+            app:layout_constraintStart_toStartOf="@id/tv_deleteAllIcon"
+            app:layout_constraintEnd_toEndOf="@+id/tv_deleteAllIcon"
+            app:layout_constraintHeight_percent="0.3"
+            android:onClick="deleteAllTest"
+            />
+
+        <TextView
+            android:id="@+id/tv_exportIcon"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="visible"
+            android:gravity="center"
+            android:text="\uf019"
+            android:textSize="28sp"
+            android:textColor="#fff"
+            android:fontFamily="@font/font_awesome"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.7"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintWidth_percent="0.2"
+            android:onClick="exportAllTest"
+
+            />
+        <TextView
+            android:id="@+id/tv_exportTxt"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:text= "export"
+            android:textSize="12sp"
+            android:textColor="#fff"
+            app:layout_constraintTop_toBottomOf="@+id/tv_exportIcon"
+            app:layout_constraintStart_toStartOf="@id/tv_exportIcon"
+            app:layout_constraintEnd_toEndOf="@+id/tv_exportIcon"
+            app:layout_constraintHeight_percent="0.3"
+            android:onClick="exportAllTest"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/localDbRecyclerView"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@drawable/background_white_bottom_radius"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.92"
+        app:layout_constraintHeight_percent="0.85"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cl_offTopBar"
         app:layout_constraintWidth_percent="1" />
 
     <!--    Bottom Bar-->
@@ -35,17 +109,31 @@
         app:layout_constraintStart_toStartOf="parent"
         >
 
-
+        <Button
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:id="@+id/btn_showSpeed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.4"
+            app:layout_constraintHeight_percent="0.5"
+            android:text="تست سرعت"
+            android:fontFamily="@font/iransans"
+            android:textSize="12sp"
+            android:background="#1DB7AE"
+            android:textColor="@color/colorPrimaryDark"
+            android:onClick="speedType"
+            />
 
         <Button
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:id="@+id/btn_showPoint"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_showSpeed"
             app:layout_constraintWidth_percent="0.4"
-            app:layout_constraintHeight_percent="1"
-            android:text=" آرشیو نقطه ای"
+            app:layout_constraintHeight_percent="0.5"
+            android:text="نقطه ای"
             android:fontFamily="@font/iransans"
             android:textSize="12sp"
             android:background="#1DB7AE"
@@ -83,7 +171,6 @@
             app:layout_constraintEnd_toEndOf="@+id/tv_startDrivetestActivity"
             app:layout_constraintHeight_percent="0.5"
             android:onClick="startDrivetestActivity"
-
             />
         <Button
             android:layout_width="0dp"
@@ -93,7 +180,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintWidth_percent="0.4"
             app:layout_constraintHeight_percent="1"
-            android:text=" آرشیو درایوتست"
+            android:text="درایوتست"
             android:fontFamily="@font/iransans"
             android:textSize="12sp"
             android:background="@color/colorAccent"
@@ -103,5 +190,17 @@
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <!--    send Button-->
+
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@+id/loadingGif"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="130dp"
+        android:visibility="invisible"
+        android:src="@drawable/uploading_anim"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
 </androidx.constraintlayout.widget.ConstraintLayout>

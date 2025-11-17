@@ -1,6 +1,8 @@
 package ir.gict.payeshapp.adapters;
 
 
+import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -90,13 +92,11 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
                 .inflate(singleItemResourceId ,parent ,false);
         return new MyViewHolder(itemView);
     }
-
     @Override
     public int getItemViewType(int position)
     {
         return position;
     }
-
     @Override
     public void onBindViewHolder(@NonNull RecyclerListAdapter.MyViewHolder holder, int position) {
         holder.BindElement(itemsList.get(position) , position);
@@ -213,7 +213,8 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
         context.startActivity(intent);
     }
 
-    public void ShowSendPopup(int UniqueId ,String pre_comments){
+    @SuppressLint("Range")
+    public void ShowSendPopup(int UniqueId , String pre_comments){
         Dialog dialog = new Dialog(context);
         dialog.setContentView(R.layout.send_drivetest_to_server);
         dbHelper = new DatabaseHelper(context);
@@ -236,7 +237,7 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
 
         }
 
-        if (listType.equals("drive")){
+        if (listType.equals("drive") || listType.equals("speed")){
             bt_addProvinceSelector.setVisibility(View.VISIBLE);
             tv_addProvinceTxt.setVisibility(View.VISIBLE);
         }else {
@@ -244,24 +245,24 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
             tv_addProvinceTxt.setVisibility(View.INVISIBLE);
         }
 
-        Cursor cursor = dbHelper.GetUserData() ;
-        if (cursor.getCount() > 0  ){
-            cursor.moveToFirst() ;
-            if (cursor.getString(cursor.getColumnIndex("username")).equals("golestan")){
+//        Cursor cursor = dbHelper.GetUserData() ;
+//        if (cursor.getCount() > 0  ){
+//            cursor.moveToFirst() ;
+//            if (cursor.getString(cursor.getColumnIndex("username")).equals("golestan")){
                 cl_addVillageDetails.setVisibility(View.VISIBLE);
-            }else {
-                cl_addVillageDetails.setVisibility(View.GONE);
-            }
+//            }else {
+//                cl_addVillageDetails.setVisibility(View.GONE);
+//            }
             bt_addProvinceSelector.setVisibility(View.GONE);
             tv_addProvinceTxt.setVisibility(View.GONE);
-        }
-        else {
-            cl_addVillageDetails.setVisibility(View.GONE);
-            bt_addProvinceSelector.setVisibility(View.VISIBLE);
-            tv_addProvinceTxt.setVisibility(View.VISIBLE);
-        }
+//        }
+//        else {
+//            cl_addVillageDetails.setVisibility(View.GONE);
+//            bt_addProvinceSelector.setVisibility(View.VISIBLE);
+//            tv_addProvinceTxt.setVisibility(View.VISIBLE);
+//        }
 
-        cursor.close();
+//        cursor.close();
         dialog.show();
 
         tv_deleteVillIcon.setOnClickListener(new View.OnClickListener() {
@@ -275,24 +276,31 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
         popupSendBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Cursor cursor = dbHelper.GetUserData() ;
-                if (listType.equals("drive")&&
-                        cursor.getCount() == 0 &&
-                        bt_addProvinceSelector.getText().toString().equals("انتخاب کنید")){
-                    Toast.makeText(context, "لطفا استان محل انجام تست را مشخص کنید", Toast.LENGTH_LONG).show();
-                }else {
-                    address = ed_sendDrivetest.getText().toString() ;
-                    sendDataToOnlineDb = new SendDataToOnlineDb(
-                            context ,
-                            UniqueId ,
-                            address ,
-                            listType,
-                            iv_uploading_anim ,
-                            String.valueOf(tv_addVillKeyTxt.getText()),
-                            String.valueOf(bt_addProvinceSelector.getText())
-                    );
-                    sendDataToOnlineDb.FetchMapData();
-                }
+                dbHelper = new DatabaseHelper(context);
+                address = ed_sendDrivetest.getText().toString() ;
+                String code = String.valueOf(tv_addVillKeyTxt.getText());
+                dbHelper.saveOfflineVillageCode(code ,address ,UniqueId , listType);
+                ((Activity) context).finish();
+//                thisstartActivity(getIntent());
+
+//                Cursor cursor = dbHelper.GetUserData() ;
+//                if ((listType.equals("drive") || listType.equals("speed"))&&
+//                        cursor.getCount() == 0 &&
+//                        bt_addProvinceSelector.getText().toString().equals("انتخاب کنید")){
+//                    Toast.makeText(context, "لطفا استان محل انجام تست را مشخص کنید", Toast.LENGTH_LONG).show();
+//                }else {
+//                    address = ed_sendDrivetest.getText().toString() ;
+//                    sendDataToOnlineDb = new SendDataToOnlineDb(
+//                            context ,
+//                            UniqueId ,
+//                            address ,
+//                            listType,
+//                            iv_uploading_anim ,
+//                            String.valueOf(tv_addVillKeyTxt.getText()),
+//                            String.valueOf(bt_addProvinceSelector.getText())
+//                    );
+//                    sendDataToOnlineDb.FetchMapData();
+//                }
 
             }
         });
@@ -302,20 +310,32 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
                 searchVillageDialog = new Dialog(context);
                 searchVillageDialog.setContentView(R.layout.search_for_village);
                 ed_searchVillage = searchVillageDialog.findViewById(R.id.ed_searchVillage);
+                if (!pre_comments.equals("آدرس / توضیحات"))
+                {
+                    ed_searchVillage.setText(pre_comments);
+                    if (pre_comments.length() > 0) {
+                        searchInVillageTable(ed_searchVillage.getText().toString()) ;
+                    }
+                }
+
                 rv_searchVillage = searchVillageDialog.findViewById(R.id.rv_searchVillage);
                 ed_searchVillage.addTextChangedListener(new TextWatcher() {
 
                     @Override
-                    public void onTextChanged(CharSequence s, int start, int before,int count) {
-                        if(ed_searchVillage.length() > 2){
-                            VolleyForList(ed_searchVillage.getText().toString()) ;
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                        if (ed_searchVillage.length() > 2) {
+//                            VolleyForList(ed_searchVillage.getText().toString());
+                            searchInVillageTable(ed_searchVillage.getText().toString()) ;
                         }
                     }
 
                     @Override
-                    public void afterTextChanged(Editable editable) { }
+                    public void afterTextChanged(Editable editable) {
+                    }
+
                     @Override
-                    public void beforeTextChanged(CharSequence s, int start, int count,int after) { }
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
                 });
 
                 searchVillageDialog.show();
@@ -361,8 +381,6 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
         });
     }
 
-
-
     public void ShowEditCommentsPopup(int UniqueId, TextView tv_commentsTxt){
         Dialog comments_dialog = new Dialog(context);
         comments_dialog.setContentView(R.layout.edit_comments_popup);
@@ -393,7 +411,7 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
         alertDialog.setPositiveButton("بله", new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int which) {
                 dbHelper = new DatabaseHelper(context);
-                dbHelper.DeleteSingleDriveRout(UniqueId , listType);
+                dbHelper.DeleteSingleTest(UniqueId , listType);
                 itemsList.remove(itemPosition);
                 notifyDataSetChanged();
 
@@ -413,6 +431,7 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
         String miladiDate = DateFormat.format("dd-MM-yyyy hh:mm:ss", cal).toString();
         return miladiDate;
     }
+
     private void VolleyForList(String searchContent){
         if (IsConnectedToInternet()) {
             RequestQueue requestQueue = Volley.newRequestQueue(context);
@@ -470,6 +489,35 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
             Toast.makeText(context, "اتصال به اینترنت را بررسی کنید", Toast.LENGTH_SHORT).show();
         }
     }
+
+    @SuppressLint("Range")
+    private void searchInVillageTable(String searchContent){
+
+
+        dbHelper= new DatabaseHelper(context);
+        Cursor villagesListCursor = dbHelper.getVillageList(searchContent) ;
+        List<VillagesListModel> itemsList= new ArrayList<>() ;
+        itemsList.clear();
+        Log.d("#### villagesListCursor:" , String.valueOf(villagesListCursor.getCount()));
+        Log.d("#### villagesListCursor:" , String.valueOf(villagesListCursor));
+
+        villagesListCursor.moveToFirst();
+        while (villagesListCursor.isAfterLast() == false) {
+                itemsList.add(new VillagesListModel(
+                        villagesListCursor.getString(villagesListCursor.getColumnIndex("code")),
+                        villagesListCursor.getString(villagesListCursor.getColumnIndex("code")).substring(10),
+                        villagesListCursor.getString(villagesListCursor.getColumnIndex("name")),
+                        villagesListCursor.getString(villagesListCursor.getColumnIndex("city"))
+                ));
+            villagesListCursor.moveToNext();
+        }
+        villagesListCursor.close();
+        Log.d("#### itemsList:" , String.valueOf(itemsList.size()));
+
+        prepareList(itemsList);
+
+    }
+
     private void prepareList(List<VillagesListModel> items ){
         villageListRecyclerAdapter = new VillageListRecyclerAdapter(
                 context ,
@@ -478,7 +526,8 @@ public class RecyclerListAdapter extends RecyclerView.Adapter<RecyclerListAdapte
                 tv_addVillKeyTxt,
                 tv_addVillTxt ,
                 tv_deleteVillIcon ,
-                searchVillageDialog
+                searchVillageDialog,
+                ed_sendDrivetest
         );
 
         rv_searchVillage.setLayoutManager(new GridLayoutManager(context , 1));

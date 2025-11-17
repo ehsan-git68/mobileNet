@@ -1,4 +1,4 @@
-package ir.gict.payeshapp.classes;
+package ir.gict.payeshapp.trashes;
 
 import static android.content.Context.TELEPHONY_SERVICE;
 import static android.content.Context.TELEPHONY_SUBSCRIPTION_SERVICE;
@@ -32,7 +32,7 @@ import java.util.Map;
 
 import ir.gict.payeshapp.helper.DatabaseHelper;
 
-public class Telephony4Drive {
+public class TelephonyData4Single {
     private Context context ;
     public String Strength = "111";
 
@@ -54,7 +54,7 @@ public class Telephony4Drive {
     Map telephonyDataMap = new HashMap();
     TelephonyManager.CellInfoCallback cellInfoCallback ;
 
-    public Telephony4Drive(@Nullable Context context) {
+    public TelephonyData4Single(@Nullable Context context) {
         this.context = context ;
         databaseHelper = new DatabaseHelper(context) ;
         AndroidRestrictionsStatus = databaseHelper.GetSetting("ignoreAndroidRestrictions");

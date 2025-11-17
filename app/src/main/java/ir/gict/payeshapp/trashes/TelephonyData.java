@@ -1,4 +1,4 @@
-package ir.gict.payeshapp.classes;
+package ir.gict.payeshapp.trashes;
 
 import static android.content.Context.TELEPHONY_SERVICE;
 import static android.content.Context.TELEPHONY_SUBSCRIPTION_SERVICE;
@@ -17,6 +17,7 @@ import android.telephony.CellInfoWcdma;
 import android.telephony.CellSignalStrengthGsm;
 import android.telephony.CellSignalStrengthLte;
 import android.telephony.CellSignalStrengthWcdma;
+import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 
@@ -63,7 +64,18 @@ public class TelephonyData {
         }
         telephonyManager = (TelephonyManager) context.getSystemService(TELEPHONY_SERVICE);
         subscriptionManager = (SubscriptionManager) context.getSystemService(TELEPHONY_SUBSCRIPTION_SERVICE);
-
+//        int dataSimSlot = 0;
+//        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+//            dataSimSlot = subscriptionManager.getDefaultDataSubscriptionId();
+//        }
+//        SubscriptionInfo subscriptionInfo = subscriptionManager.from(context).getActiveSubscriptionInfo(dataSimSlot);
+//        if (subscriptionInfo != null) {
+//            String operatorName = subscriptionInfo.getDisplayName().toString();
+//            String simSerialNumber = subscriptionInfo.getIccId();
+//            Log.d("Data SIM Info", "Operator Name: " + operatorName + ", SIM Serial Number: " + simSerialNumber);
+//        } else {
+//            Log.d("Data SIM Info", "No active data SIM found.");
+//        }
         // ممکن است در صورت نبودن سیم کارت دچار خطا شویم
 //        Log.i(TelephonyData.class.getSimpleName(), "getActiveSubscriptionInfoCount: "+ subscriptionManager.getActiveSubscriptionInfoCount());
 

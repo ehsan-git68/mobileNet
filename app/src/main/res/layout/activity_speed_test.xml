@@ -23,13 +23,14 @@
         android:layout_width="93dp"
         android:layout_height="148dp"
         android:src="@drawable/uploading_anim"
-        android:visibility="visible"
+        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
     <!--    Bottom Bar-->
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_speedBottomBar"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintHeight_percent="0.08"
@@ -68,7 +69,7 @@
             android:layout_height="0dp"
             android:visibility="invisible"
             android:gravity="center"
-            android:text="برای ارسال به سرور کلیک کنید"
+            android:text="ذخیره و ارسال اطلاعات"
             android:background="@drawable/roundbgmtn"
             android:fontFamily="@font/iransans"
             app:layout_constraintTop_toBottomOf="@id/spacer_btn1"
@@ -76,6 +77,148 @@
             app:layout_constraintHeight_percent="0.9"
             app:layout_constraintWidth_percent="0.6"
             />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Oprator Bar -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_speedOprator"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.05"
+        app:layout_constraintBottom_toTopOf="@+id/cl_speedBottomBar"
+        app:layout_constraintStart_toStartOf="parent"
+        android:background="#efefef"
+        >
+        <TextView
+            android:id="@+id/tv_speedMci"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.17"
+            android:text="MCI"
+            android:tag="MCI"
+            android:textSize="12dp"
+            android:fontFamily="@font/iransans"
+            android:gravity="center"
+            android:background="#ccc"
+            android:onClick="setDataSim"/>
+        <TextView
+            android:id="@+id/tv_speedMtn"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/tv_speedMci"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.17"
+            android:text="MTN"
+            android:tag="MTN"
+            android:textSize="12dp"
+            android:fontFamily="@font/iransans"
+            android:gravity="center"
+            android:background="#ccc"
+            android:onClick="setDataSim"/>
+        <TextView
+            android:id="@+id/tv_speedHiweb"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/tv_speedMtn"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.17"
+            android:text="Hiweb"
+            android:tag="Hiweb"
+            android:textSize="12dp"
+            android:fontFamily="@font/iransans"
+            android:gravity="center"
+            android:background="#ccc"
+            android:onClick="setDataSim"/>
+        <TextView
+            android:id="@+id/tv_speedRightel"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/tv_speedHiweb"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.17"
+            android:text="Rightel"
+            android:tag="Rightel"
+            android:textSize="12dp"
+            android:fontFamily="@font/iransans"
+            android:gravity="center"
+            android:background="#ccc"
+            android:onClick="setDataSim"/>
+        <TextView
+            android:id="@+id/tv_speedShatel"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/tv_speedRightel"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.17"
+            android:text="Shatel"
+            android:tag="Shatel"
+            android:textSize="12dp"
+            android:fontFamily="@font/iransans"
+            android:gravity="center"
+            android:background="#ccc"
+            android:onClick="setDataSim"/>
+        <TextView
+            android:id="@+id/tv_speedAdsl"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toEndOf="@+id/tv_speedShatel"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.15"
+            android:text="Adsl"
+            android:tag="Adsl"
+            android:textSize="12dp"
+            android:fontFamily="@font/iransans"
+            android:gravity="center"
+            android:background="#ccc"
+            android:onClick="setDataSim"/>
+
+
+
+
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- oprator Bar -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_speedDetails"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.06"
+        app:layout_constraintBottom_toTopOf="@+id/cl_speedOprator"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_margin="15dp"
+        >
+
+
+        <TextView
+            android:id="@+id/tv_addZeroPoint"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="1"
+            app:layout_constraintWidth_percent="0.45"
+            android:text="ثبت نقطه بدون اینترنت"
+            android:fontFamily="@font/iransans"
+            android:gravity="center"
+            android:textColor="#fff"
+            android:background="@drawable/roundbghiweb"/>
+
+
+
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

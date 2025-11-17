@@ -15,7 +15,7 @@
 
         >
         <TextView
-            android:id="@+id/tv_testtext"
+            android:id="@+id/tv_test1"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:textSize="9sp"
@@ -38,10 +38,37 @@
         android:layout_height="0dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/liine"
-        app:layout_constraintHeight_percent="0.696"
+        app:layout_constraintHeight_percent="0.3"
         >
         <TextView
-            android:id="@+id/tv_testtext2"
+            android:id="@+id/tv_test2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="9sp"
+
+            />
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:id="@+id/liine2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/sc2"
+        app:layout_constraintHeight_percent="0.004"
+        android:background="#aaa"
+        />
+
+    <ScrollView
+        android:id="@+id/sc3"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/liine2"
+        app:layout_constraintHeight_percent="0.39"
+        >
+        <TextView
+            android:id="@+id/tv_test3"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:textSize="9sp"

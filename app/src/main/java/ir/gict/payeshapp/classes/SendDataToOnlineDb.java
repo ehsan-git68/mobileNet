@@ -1,5 +1,6 @@
 package ir.gict.payeshapp.classes;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -21,7 +22,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import ir.gict.payeshapp.BuildConfig;
-import ir.gict.payeshapp.activities.DriveTestActivity;
+import ir.gict.payeshapp.activities.DriveActivity;
+import ir.gict.payeshapp.trashes.DriveTestActivity;
 import ir.gict.payeshapp.activities.OfflineDataActivity;
 import ir.gict.payeshapp.helper.DatabaseHelper;
 import pl.droidsonroids.gif.GifImageView;
@@ -55,15 +57,20 @@ public class SendDataToOnlineDb {
             Cursor dbCursor ;
             if (listType.equals("drive")){
                 dbCursor = database.rawQuery("SELECT * FROM drivetest_nodes WHERE isStoreOnline= ? and routId = ? ", new String[]{"0", String.valueOf(UniqueId)});
-            }else {
+            }else if (listType.equals("point")){
                 dbCursor = database.rawQuery("SELECT * FROM drivetest_nodes WHERE isStoreOnline= ? and id = ? ", new String[]{"0",String.valueOf(UniqueId)});
+            }else { // for speed test
+                dbCursor = database.rawQuery("SELECT * FROM tbl_speedtest WHERE isStoreOnline= ? and id = ? ", new String[]{"0",String.valueOf(UniqueId)});
             }
-
+            if (listType.equals("speed")){
+                dbHelper.setVillageCode(UniqueId , villageCode) ;
+            }
             if (address.equals("") || address == null){
                 FindTextAddressAndGoOn(dbCursor);
             }else {
                 SendDataToServer(dbCursor);
             }
+
         }
     }
 
@@ -74,8 +81,16 @@ public class SendDataToOnlineDb {
         if (listType.equals("drive")){
             postUrl = "http://gict.ir/api/drivefeedback";
             jsonData = ConvertCursor2Json(dbCursor);
-        }else {
+        }else if (listType.equals("point")){
             postUrl = "http://gict.ir/api/feedback";
+            try {
+                jsonData = (JSONObject) ConvertCursor2Json(dbCursor).get("0");
+            } catch (JSONException e) {
+                jsonData=null;
+                e.printStackTrace();
+            }
+        }else {
+            postUrl = "http://gict.ir/api/speedtest";
             try {
                 jsonData = (JSONObject) ConvertCursor2Json(dbCursor).get("0");
             } catch (JSONException e) {
@@ -126,8 +141,8 @@ public class SendDataToOnlineDb {
     public void FindTextAddressAndGoOn(Cursor dbCursor){
         dbCursor.moveToFirst();
 
-        String latitude = String.valueOf(dbCursor.getString(dbCursor.getColumnIndex("latitude")));
-        String longitude = String.valueOf(dbCursor.getString(dbCursor.getColumnIndex("longitude")));
+        @SuppressLint("Range") String latitude = String.valueOf(dbCursor.getString(dbCursor.getColumnIndex("latitude")));
+        @SuppressLint("Range") String longitude = String.valueOf(dbCursor.getString(dbCursor.getColumnIndex("longitude")));
         String url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+latitude+"&lon="+longitude+"&zoom=18&addressdetails=1";
         RequestQueue queue = Volley.newRequestQueue(context);
 
@@ -224,6 +239,7 @@ public class SendDataToOnlineDb {
         return resultSet;
     }
 
+    @SuppressLint("Range")
     public void SetLocalUserData(){
         Cursor cursor = dbHelper.GetUserData() ;
 
@@ -239,7 +255,7 @@ public class SendDataToOnlineDb {
     public boolean isConnected() {
         boolean connected = false;
         try {
-            ConnectivityManager cm = (ConnectivityManager) context.getApplicationContext().getSystemService(DriveTestActivity.CONNECTIVITY_SERVICE);
+            ConnectivityManager cm = (ConnectivityManager) context.getApplicationContext().getSystemService(DriveActivity.CONNECTIVITY_SERVICE);
             NetworkInfo nInfo = cm.getActiveNetworkInfo();
             connected = nInfo != null && nInfo.isAvailable() && nInfo.isConnected();
             return connected;

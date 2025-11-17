@@ -2,13 +2,20 @@ package ir.gict.payeshapp.activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.annotation.SuppressLint;
 import android.database.Cursor;
 import android.os.Bundle;
+import android.text.format.DateFormat;
 import android.view.View;
 import android.widget.TextView;
 
+import java.util.Calendar;
+import java.util.Locale;
+
 import ir.gict.payeshapp.helper.DatabaseHelper;
 import ir.gict.payeshapp.R;
+import saman.zamani.persiandate.PersianDate;
+import saman.zamani.persiandate.PersianDateFormat;
 
 
 public class SingleRoutStatisticsActivity extends AppCompatActivity {
@@ -22,6 +29,7 @@ public class SingleRoutStatisticsActivity extends AppCompatActivity {
     TextView tv_status_3g_good_value , tv_status_3g_mid_value , tv_status_3g_poor_value , tv_status_3g_noSignal_value , tv_status_3g_invalid_value;
     TextView tv_status_4g_good_value , tv_status_4g_mid_value , tv_status_4g_poor_value , tv_status_4g_noSignal_value , tv_status_4g_invalid_value;
     TextView tv_status_rsrq_good_value , tv_status_rsrq_mid_value , tv_status_rsrq_poor_value , tv_status_rsrq_noSignal_value , tv_status_rsrq_invalid_value;
+    TextView sr_tvAddress ,sr_tvDate;
     Integer totalSamples = 0 , total2g= 0 ,total3g= 0 ,total4g= 0 , totalUnknownTech= 0 ;
     Integer totalGood = 0 ,totalMid = 0,totalBad = 0 , totalInvalid= 0 , totalNoSignal= 0;
     Integer total2gGood= 0 ,total2gMid= 0 ,total2gBad= 0 , total2gNoSignal= 0, total2gInvalid = 0 ;
@@ -31,8 +39,10 @@ public class SingleRoutStatisticsActivity extends AppCompatActivity {
 
     Integer Bound2G1=-90,Bound2G2=-93,Bound3G1=-105,Bound3G2=-113,Bound4G1=-108,Bound4G2=-116 ;
     Integer BoundRsrq1=-16,BoundRsrq2=-18;
+    Integer simNumber ;
 
 
+    @SuppressLint("Range")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -72,6 +82,9 @@ public class SingleRoutStatisticsActivity extends AppCompatActivity {
         tv_status_rsrq_poor_value = findViewById(R.id.tv_status_rsrq_poor_value);
         tv_status_rsrq_noSignal_value = findViewById(R.id.tv_status_rsrq_noSignal_value);
         tv_status_rsrq_invalid_value = findViewById(R.id.tv_status_rsrq_invalid_value);
+        sr_tvAddress = findViewById(R.id.sr_tvAddress);
+        sr_tvDate = findViewById(R.id.sr_tvDate);
+
 
         routId =  getIntent().getIntExtra("routId" , 100);
 
@@ -81,20 +94,36 @@ public class SingleRoutStatisticsActivity extends AppCompatActivity {
         Bound3G2 =  getIntent().getIntExtra("Bound3G2" , 100);
         Bound4G1 =  getIntent().getIntExtra("Bound4G1" , 100);
         Bound4G2 =  getIntent().getIntExtra("Bound4G2" , 100);
+        Bound4G2 =  getIntent().getIntExtra("Bound4G2" , 100);
+        simNumber =  getIntent().getIntExtra("simNumber" , 1);
 
         dbHelper = new DatabaseHelper(this);
 
-        routCursor =  dbHelper.ShowSingleDriveRout(routId , "drive");
+        routCursor =  dbHelper.ShowSingleTest(routId , "drive");
         totalSamples = routCursor.getCount() ;
-        tv_totalSamples.setText("تعداد کل نمونه ها: "+String.valueOf(totalSamples) );
+
 
 
         routCursor.moveToFirst();
-        while(routCursor.isAfterLast() == false) {
-            Integer innerstr = Integer.valueOf(routCursor.getString(routCursor.getColumnIndex("sim1SignalStrength")));
-            Integer innerQuality = Integer.valueOf(routCursor.getString(routCursor.getColumnIndex("sim1Quality")));
 
-            if (routCursor.getString(routCursor.getColumnIndex("sim1Tech")).equals("2G")) {
+        String oprator = routCursor.getString(routCursor.getColumnIndex("sim"+simNumber+"Oprator"));
+        tv_totalSamples.setText("تعداد کل نمونه ها: "+totalSamples +  "  / اپراتور سیم"+ simNumber + ": " + oprator);
+
+
+        sr_tvAddress.setText(routCursor.getString(routCursor.getColumnIndex("comments")));
+
+        String jalaliDate = ConvertTimestampToMiladi(
+                (long) Integer.parseInt(routCursor.getString(routCursor.getColumnIndex("testDate")))
+        );
+
+        sr_tvDate.setText(jalaliDate);
+
+
+        while(routCursor.isAfterLast() == false) {
+            @SuppressLint("Range") Integer innerstr = Integer.valueOf(routCursor.getString(routCursor.getColumnIndex("sim"+simNumber+"SignalStrength")));
+            @SuppressLint("Range") Integer innerQuality = Integer.valueOf(routCursor.getString(routCursor.getColumnIndex("sim"+simNumber+"Quality")));
+
+            if (routCursor.getString(routCursor.getColumnIndex("sim"+simNumber+"Tech")).equals("2G")) {
                 total2g = total2g + 1;
                 if (innerstr >= Bound2G1 && innerstr < -48){
                     totalGood = totalGood + 1 ;
@@ -116,7 +145,7 @@ public class SingleRoutStatisticsActivity extends AppCompatActivity {
                     total2gInvalid = total2gInvalid + 1 ;
                 }else {}
             }
-            else if (routCursor.getString(routCursor.getColumnIndex("sim1Tech")).equals("3G")) {
+            else if (routCursor.getString(routCursor.getColumnIndex("sim"+simNumber+"Tech")).equals("3G")) {
                 total3g = total3g + 1;
                 if (innerstr >= Bound3G1 && innerstr < -48){
                     totalGood = totalGood + 1 ;
@@ -138,7 +167,7 @@ public class SingleRoutStatisticsActivity extends AppCompatActivity {
                     total3gInvalid = total3gInvalid + 1 ;
                 }else {}
             }
-            else if (routCursor.getString(routCursor.getColumnIndex("sim1Tech")).equals("4G")) {
+            else if (routCursor.getString(routCursor.getColumnIndex("sim"+simNumber+"Tech")).equals("4G")) {
                 total4g = total4g + 1;
                 if (innerstr >= Bound4G1 && innerstr < -48){
                     totalGood = totalGood + 1 ;
@@ -260,4 +289,25 @@ public class SingleRoutStatisticsActivity extends AppCompatActivity {
     public void finishSrSActivity(View view) {
         finish();
     }
+
+    private String ConvertTimestampToMiladi(Long time) {
+        Calendar cal = Calendar.getInstance(Locale.ENGLISH);
+        cal.setTimeInMillis(time * 1000);
+        String miladiDate = DateFormat.format("dd-MM-yyyy hh:mm:ss", cal).toString();
+
+        PersianDate pdate = new PersianDate();
+
+        pdate.setGrgDay(Integer.parseInt( miladiDate.substring(0,2) ));
+        pdate.setGrgMonth(Integer.parseInt( miladiDate.substring(3,5) ));
+        pdate.setGrgYear(Integer.parseInt( miladiDate.substring(6,10) ));
+        pdate.setHour(Integer.parseInt( miladiDate.substring(11,13) ));
+        pdate.setMinute(Integer.parseInt( miladiDate.substring(14,16) ));
+        pdate.setSecond(Integer.parseInt( miladiDate.substring(17,19) ));
+
+        PersianDateFormat pdformater = new PersianDateFormat();
+        String jalaliDate = pdformater.format(pdate);
+
+        return jalaliDate;
+    }
+
 }

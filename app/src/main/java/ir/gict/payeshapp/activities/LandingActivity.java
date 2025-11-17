@@ -12,6 +12,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
@@ -33,6 +34,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import ir.gict.payeshapp.BuildConfig;
+import ir.gict.payeshapp.classes.ExcelExporter;
 import ir.gict.payeshapp.helper.DatabaseHelper;
 import ir.gict.payeshapp.services.GpsTracker;
 import ir.gict.payeshapp.R;
@@ -70,7 +72,7 @@ public class LandingActivity extends AppCompatActivity {
 
         }
 
-        GpsTracker gpstracker = new GpsTracker(this);
+        GpsTracker gpstracker = new GpsTracker(this , null , 5000 , 5);
         if (!gpstracker.canGetLocation()) {
             gpstracker.showGpsAlertDialog();
         }
@@ -80,13 +82,13 @@ public class LandingActivity extends AppCompatActivity {
 //        Toast.makeText(this, "IsAuthUser(): "+dbHelper.IsAuthUser(), Toast.LENGTH_SHORT).show();
     }
 
-    public void openMainActivity(View view) {
-        Intent intent = new Intent(LandingActivity.this, MainActivity.class);
+    public void openPointActivity(View view) {
+        Intent intent = new Intent(LandingActivity.this, PointActivity.class);
         startActivity(intent);
     }
 
     public void openDriveTestActivity(View view) {
-        Intent intent = new Intent(LandingActivity.this, DriveTestActivity.class);
+        Intent intent = new Intent(LandingActivity.this, DriveActivity.class);
         startActivity(intent);
     }
 
@@ -103,9 +105,16 @@ public class LandingActivity extends AppCompatActivity {
     public void OpenGictWebsite(View view) {
 //        Uri uri = Uri.parse("http://gict.ir/payesh_app_results/"); // missing 'http://' will cause crashed
 //        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-        Intent intent = new Intent(LandingActivity.this , TestActivity.class) ;
-        startActivity(intent);
+//        Intent intent = new Intent(LandingActivity.this , TestActivity.class) ;
+//        startActivity(intent);
+//        SQLiteDatabase database; // Assuming you have access to your SQLite database
+//        database = dbHelper.getWritableDatabase(); // Example: DBHelper is your SQLiteOpenHelper subclass
+//
+//        ExcelExporter.exportToExcel(this, database, "drivetest_nodes" , null);
+
+
     }
+
 
     public void openArchiveActivity(View view) {
         Intent intent  = new Intent(LandingActivity.this , OfflineDataActivity.class) ;

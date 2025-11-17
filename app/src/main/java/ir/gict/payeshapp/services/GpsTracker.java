@@ -16,8 +16,9 @@ import android.provider.Settings;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import android.util.Log;
+import android.webkit.WebView;
 
-import ir.gict.payeshapp.classes.TelephonyData;
+import ir.gict.payeshapp.trashes.TelephonyData;
 
 
 public class GpsTracker extends Service implements LocationListener {
@@ -35,13 +36,21 @@ public class GpsTracker extends Service implements LocationListener {
     private boolean canGetLocation = false;
 
 
-    public static final int TIME_BW_UPDATES = 1000 * 5; //  milliseconds
-    public static final int MIN_DISTANCE_FOR_UPDATE = 5;     // meter
+//    public static final int TIME_BW_UPDATES = 1000 * 5; //  milliseconds
+//    public static final int MIN_DISTANCE_FOR_UPDATE = 5;     // meter
+
+    Integer TIME_BW_UPDATES ; //  milliseconds
+    Integer MIN_DISTANCE_FOR_UPDATE ;     // meter
+
     TelephonyData telephonyData ;
+    WebView map ;
 
 
-    public GpsTracker(Context context) {
+    public GpsTracker(Context context , WebView map , Integer TIME_BW_UPDATES ,Integer MIN_DISTANCE_FOR_UPDATE) {
         this.context = context;
+        this.map = map;
+        this.TIME_BW_UPDATES = TIME_BW_UPDATES;
+        this.MIN_DISTANCE_FOR_UPDATE = MIN_DISTANCE_FOR_UPDATE;
         getLocation();
     }
 
@@ -148,9 +157,10 @@ public class GpsTracker extends Service implements LocationListener {
     @Override
     public void onLocationChanged(Location location) {
         if(location != null){
-//            Log.i(GpsTracker.class.getSimpleName(),
-//                    "lat : " + location.getLatitude() + ", lon = " + location.getLongitude());
-//            Toast.makeText(context, "lat : " + location.getLatitude() + ", lon = " + location.getLongitude(), Toast.LENGTH_SHORT).show();
+            if (map != null){
+                map.evaluateJavascript("javascript:addCurrentMarker("+location.getLatitude()+","+location.getLongitude()+");", null);
+            }
+
         } else {
             Log.i(GpsTracker.class.getSimpleName(), "location = null");
         }

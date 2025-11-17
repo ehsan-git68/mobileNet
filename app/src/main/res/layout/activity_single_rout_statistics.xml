@@ -1327,6 +1327,63 @@
             app:layout_constraintWidth_percent="0.15"
             android:onClick="finishSrSActivity"
             />
+        <TextView
+            android:id="@+id/sr_tvAddress"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/iransans"
+            android:gravity="center|right"
+            android:text="آدرس وارد نشده است"
+            android:textColor="#fff"
+            android:textSize="14dp"
+            app:layout_constraintStart_toEndOf="@+id/sr_showHomeBtn"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.5"
+            app:layout_constraintWidth_percent="0.75"
+            />
+        <TextView
+            android:id="@+id/sr_tvAddressIcon"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/font_awesome"
+            android:gravity="center"
+            android:text="\uf3c5"
+            android:textColor="#fff"
+            android:textSize="20dp"
+            app:layout_constraintStart_toEndOf="@+id/sr_tvAddress"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.5"
+            app:layout_constraintWidth_percent="0.1"
+            />
+
+        <TextView
+            android:id="@+id/sr_tvDate"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/iransans"
+            android:gravity="center|right"
+            android:text="زمان وارد نشده است"
+            android:textColor="#fff"
+            android:textSize="14dp"
+            app:layout_constraintStart_toEndOf="@+id/sr_showHomeBtn"
+            app:layout_constraintTop_toBottomOf="@+id/sr_tvAddress"
+            app:layout_constraintHeight_percent="0.5"
+            app:layout_constraintWidth_percent="0.75"
+            />
+        <TextView
+            android:id="@+id/sr_tvDateIcon"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fontFamily="@font/font_awesome"
+            android:gravity="center"
+            android:text="\uf073"
+            android:textColor="#fff"
+            android:textSize="20dp"
+            app:layout_constraintStart_toEndOf="@+id/sr_tvDate"
+            app:layout_constraintTop_toTopOf="@+id/sr_tvDate"
+            app:layout_constraintHeight_percent="0.5"
+            app:layout_constraintWidth_percent="0.1"
+            />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
     <!--    send Button-->

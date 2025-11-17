@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,6 +28,7 @@ public class VillageListRecyclerAdapter extends RecyclerView.Adapter<VillageList
     int singleItemResourceId;
     DatabaseHelper dbHelper ;
     TextView tv_addVillKeyTxt, tv_addVillTxt,tv_deleteVillIcon;
+    EditText ed_preDialogComments ;
     Dialog searchVillageDialog ;
 
     public VillageListRecyclerAdapter(
@@ -36,10 +38,12 @@ public class VillageListRecyclerAdapter extends RecyclerView.Adapter<VillageList
             TextView tv_addVillKeyTxt,
             TextView tv_addVillTxt,
             TextView tv_deleteVillIcon,
-            Dialog searchVillageDialog) {
+            Dialog searchVillageDialog ,
+            EditText ed_preDialogComments) {
         this.itemsList = itemsList;
         this.tv_addVillKeyTxt = tv_addVillKeyTxt;
         this.tv_addVillTxt = tv_addVillTxt;
+        this.ed_preDialogComments = ed_preDialogComments;
         this.tv_deleteVillIcon = tv_deleteVillIcon;
         this.searchVillageDialog = searchVillageDialog;
         this.singleItemResourceId = singleItemResourceId;
@@ -88,6 +92,9 @@ public class VillageListRecyclerAdapter extends RecyclerView.Adapter<VillageList
                 @Override
                 public void onClick(View view) {
                     tv_addVillTxt.setText(item.getVillageName());
+                    if (ed_preDialogComments.getText().toString().length() == 0 ){
+                        ed_preDialogComments.setText(item.getVillageName());
+                    }
                     tv_addVillKeyTxt.setText(item.getVillageMainKey());
                     tv_addVillKeyTxt.setVisibility(View.VISIBLE);
                     tv_deleteVillIcon.setVisibility(View.VISIBLE);
@@ -100,11 +107,7 @@ public class VillageListRecyclerAdapter extends RecyclerView.Adapter<VillageList
         }
 
     }
-    public void ShowSingleMessage(int TicketId ){
-        Intent intent = new Intent(context , TicketComposeActivity.class);
-        intent.putExtra("intentTicketId" , TicketId);
-        context.startActivity(intent);
-    }
+
 
 
 }

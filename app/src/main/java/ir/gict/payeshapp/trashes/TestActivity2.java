@@ -1,4 +1,4 @@
-package ir.gict.payeshapp.activities;
+package ir.gict.payeshapp.trashes;
 
 import androidx.appcompat.app.AppCompatActivity;
 

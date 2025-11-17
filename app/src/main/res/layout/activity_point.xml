@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="ir.gict.payeshapp.activities.MainActivity"
+    tools:context="ir.gict.payeshapp.activities.PointActivity"
     android:background="#1DB7AE"
     >
 <!--    Main Part    -->
@@ -739,6 +739,31 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <pl.droidsonroids.gif.GifImageView
+            android:id="@+id/giv_loading1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="@+id/sim1panel"
+            app:layout_constraintTop_toTopOf="@+id/sim1panel"
+            app:layout_constraintBottom_toBottomOf="@+id/sim1panel"
+            app:layout_constraintEnd_toEndOf="@+id/sim1panel"
+            android:scaleType="fitXY"
+            android:src="@drawable/antenna_loading"
+            android:alpha=".8"
+            />
+        <pl.droidsonroids.gif.GifImageView
+            android:id="@+id/giv_loading2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="@+id/sim2panel"
+            app:layout_constraintTop_toTopOf="@+id/sim2panel"
+            app:layout_constraintBottom_toBottomOf="@+id/sim2panel"
+            app:layout_constraintEnd_toEndOf="@+id/sim2panel"
+            android:src="@drawable/antenna_loading"
+            android:scaleType="fitXY"
+            android:alpha=".8"
+            />
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -915,5 +940,9 @@
         app:layout_constraintEnd_toEndOf="@+id/iv_bt_pr"
         app:layout_constraintStart_toStartOf="@+id/iv_bt_pr"
         app:layout_constraintTop_toTopOf="@+id/iv_bt_pr" />
+
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

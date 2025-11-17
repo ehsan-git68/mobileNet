@@ -1,11 +1,10 @@
-package ir.gict.payeshapp.activities;
+package ir.gict.payeshapp.trashes;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.PopupMenu;
 import androidx.core.content.ContextCompat;
 
-import android.app.PendingIntent;
 import android.content.DialogInterface;
 import android.content.Intent;
 
@@ -16,7 +15,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 
-import android.provider.SyncStateContract;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
@@ -40,13 +38,13 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Random;
 
+import ir.gict.payeshapp.activities.OfflineDataActivity;
+import ir.gict.payeshapp.activities.SpeedTestActivity;
 import ir.gict.payeshapp.helper.DatabaseHelper;
 import ir.gict.payeshapp.services.ForegroundService;
 import ir.gict.payeshapp.services.GpsTracker;
 import ir.gict.payeshapp.services.GpsTrackerForDrivetest;
 import ir.gict.payeshapp.R;
-import ir.gict.payeshapp.classes.TelephonyData;
-import ir.gict.payeshapp.classes.TelephonyData4Single;
 import ir.gict.payeshapp.WebAppInterface;
 import pl.droidsonroids.gif.GifImageView;
 
@@ -129,7 +127,7 @@ public class DriveTestActivity extends AppCompatActivity {
         hc_DtSignalLevelFrame  = findViewById(R.id.hc_DtSignalLevelFrame);
 
 
-        GpsTracker gpstracker = new GpsTracker(this);
+        GpsTracker gpstracker = new GpsTracker(this , null , 5000 , 5);
         if (!gpstracker.canGetLocation()) {
             gpstracker.showGpsAlertDialog();
         }
@@ -320,7 +318,8 @@ public class DriveTestActivity extends AppCompatActivity {
         if(!iAmTesting){
             startForegroundService();
             iAmTesting = true ;
-            gpsTrackerForDrivetest =  new GpsTrackerForDrivetest(this ,androidVersion , phoneModel , routId ,selectedMNC , tv_sampleCounter , driveText, car_driving , map);
+            gpsTrackerForDrivetest =  new GpsTrackerForDrivetest(this ,androidVersion , phoneModel , routId  , tv_sampleCounter , driveText, car_driving , map , null );
+//            gpsTrackerForDrivetest =  new GpsTrackerForDrivetest(this ,androidVersion , phoneModel , routId ,selectedMNC , tv_sampleCounter , driveText, car_driving , map);
             gpsTrackerForDrivetest.getLocation(savedCounter);
 
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -459,9 +458,9 @@ public class DriveTestActivity extends AppCompatActivity {
         stopForegroundService();
     }
 
-    public void StartSpeedtestInBg(View view) {
-        startActivity(new Intent(DriveTestActivity.this , SpeedTestActivity.class));
-    }
+//    public void StartSpeedtestInBg(View view) {
+//        startActivity(new Intent(DriveTestActivity.this , SpeedTestActivity.class));
+//    }
 //    @Override
 //    public void onBackPressed() {
 //        moveTaskToBack(true);
@@ -470,7 +469,7 @@ public class DriveTestActivity extends AppCompatActivity {
 
     public void ShowMapWhileTesting(){
         map = (WebView) findViewById(R.id.wv_testingMapView) ;
-        routCursor =  dbHelper.ShowSingleDriveRout(routId , "drive");
+        routCursor =  dbHelper.ShowSingleTest(routId , "drive");
         finalJson =  ConvertCursor2Json(routCursor);
         prepareWebview();
         initWebViewClients();

@@ -42,14 +42,7 @@ public class TelephonyDataForTest_backup {
             cellInfoCallback =  new TelephonyManager.CellInfoCallback() {
                 @Override
                 public void onCellInfo(@NonNull List<CellInfo> list) {
-//                    cellInfo = list ;
-//                    AllDetailTxt= "";
-//                    for(int i = 0 ;  i<cellInfo.size() ; i++){
-//                        String str = cellInfo.get(i).toString();
-//                        if (str.contains("mRegistered=YES")){
-//                            AllDetailTxt = AllDetailTxt+"\n\n"+str;
-//                        }
-//                    }
+
                 }
             };
             telephonyManager.requestCellInfoUpdate(context.getMainExecutor(),cellInfoCallback);
