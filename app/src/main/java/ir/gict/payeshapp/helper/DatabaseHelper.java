@@ -584,11 +584,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         ContentValues cv = new ContentValues();
         cv.put("villageCode",villageCode);
         cv.put("comments",address);
+
         if(listType.equals("drive")){
-            db.update("drivetest_nodes", cv,  "routId = ? ", new String[] {String.valueOf(id)});
+            db.update("drivetest_nodes", cv,  "routId = ? AND  LENGTH(allDetail)>0", new String[] {String.valueOf(id)});
         }else if(listType.equals("speed")) {
             cv.put("uid",new Random().nextInt(999999999));
-            db.update("tbl_speedtest", cv,  "id = ? ", new String[] {String.valueOf(id)});
+            db.update("tbl_speedtest", cv,  "id = ?  ", new String[] {String.valueOf(id)});
         }
     }
 
