@@ -30,7 +30,12 @@ public class ExcelExporter {
     public static void exportToExcel(@NonNull Context context, @NonNull SQLiteDatabase database, @NonNull String tableName , GifImageView gif) {
         gif.setVisibility(View.VISIBLE);
         // Query data from SQLite database
-        Cursor cursor = database.rawQuery("SELECT * FROM " + tableName, null);
+        Cursor cursor;
+        if (tableName.equals("drivetest_nodes"))
+        cursor = database.rawQuery("SELECT * FROM " + tableName+ " WHERE id > 1", null);
+        else {
+            cursor = database.rawQuery("SELECT * FROM " + tableName, null);
+        }
         // Check if external storage is available for writing
         if (!isExternalStorageWritable()) {
             Toast.makeText(context, "External storage not available", Toast.LENGTH_SHORT).show();
